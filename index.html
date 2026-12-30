@@ -1,0 +1,4111 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>संगणक ऑनलाइन परीक्षा - श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</title>
+    <style>
+        :root {
+            --bg-light: #eef6ff;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-input: #f8fbff;
+            --primary: #0284c7;      /* Bright Tech Blue */
+            --primary-dark: #0369a1;
+            --accent: #06b6d4;       /* Crisp Cyan */
+            --indigo: #4f46e5;
+            --emerald: #059669;
+            --danger: #e11d48;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-tech: rgba(2, 132, 199, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(6, 182, 212, 0.16), transparent 40%),
+                radial-gradient(circle at 88% 85%, rgba(79, 70, 229, 0.12), transparent 40%),
+                linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+            margin: 0;
+            padding: 20px 14px;
+            color: var(--text-main);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* फिक्स्ड बॅकग्राउंड लेयर (संगणकाच्या पार्ट्सचे डिझाईन) */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-decor svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: auto;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(240, 249, 255, 0.62));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 32px;
+            border-radius: 26px;
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 22px 55px rgba(2, 132, 199, 0.16),
+                0 6px 18px rgba(15, 23, 42, 0.05),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+            overflow: hidden;
+        }
+
+        /* Top bright tech accent strip */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--indigo), var(--primary), var(--accent), var(--emerald));
+        }
+
+        .header-box {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+
+        .tech-pill {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            padding: 5px 15px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .school-logo {
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            margin: 0 auto 10px auto;
+            display: block;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            padding: 4px;
+            background: #ffffff;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.2);
+        }
+
+        .org-name {
+            color: #0369a1;
+            font-size: 15.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 0.4px;
+        }
+
+        .school-name {
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 8px 0;
+        }
+
+        .exam-title {
+            color: var(--indigo);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .meta-badge {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            font-size: 13px;
+            padding: 6px 13px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-size: 14.5px;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15.5px;
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]::placeholder, input[type="number"]::placeholder {
+            color: #94a3b8;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
+            background-color: #ffffff;
+        }
+
+        /* Sticky Bright Tech Timer & Progress Bar */
+        .timer-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            padding: 13px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            margin-bottom: 22px;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.15);
+        }
+
+        .timer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        #timer-display {
+            color: var(--primary-dark);
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 17px;
+            background: #e0f2fe;
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid #7dd3fc;
+        }
+
+        .timer-warning {
+            border-color: var(--danger) !important;
+            box-shadow: 0 8px 24px rgba(225, 29, 72, 0.25) !important;
+        }
+        .timer-warning #timer-display {
+            color: #be123c !important;
+            background: #ffe4e6 !important;
+            border-color: #fda4af !important;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .progress-wrap {
+            margin-top: 10px;
+        }
+        .progress-label {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--indigo), var(--primary), var(--accent), var(--emerald));
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* Bright Modern Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--indigo), var(--primary));
+            color: #ffffff;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16.5px;
+            width: 100%;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4);
+            filter: brightness(1.06);
+        }
+        .btn:disabled {
+            background: #94a3b8;
+            color: #f8fafc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-print {
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+        }
+        .btn-restart {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        /* Glossy Glassmorphism Question Cards & 2x2 Option Card Grid */
+        .question-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(240, 249, 255, 0.58));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 20px 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-left: 5px solid var(--primary);
+            margin-bottom: 22px;
+            border-radius: 18px;
+            box-shadow:
+                0 10px 30px rgba(2, 132, 199, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: all 0.25s ease;
+        }
+        .question-card:hover {
+            border-color: rgba(125, 211, 252, 0.95);
+            box-shadow:
+                0 14px 34px rgba(2, 132, 199, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+        .question-card.unanswered {
+            border-color: #fda4af;
+            border-left: 5px solid var(--danger);
+            background: linear-gradient(145deg, rgba(255, 241, 242, 0.92), rgba(255, 228, 230, 0.78));
+            box-shadow: 0 8px 22px rgba(225, 29, 72, 0.16);
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 16.5px;
+            margin-bottom: 16px;
+            color: #0f172a;
+            line-height: 1.55;
+        }
+        .mandatory-star {
+            color: var(--danger);
+            font-weight: bold;
+        }
+        /* 2-Column Option Card Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .option {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(248, 250, 252, 0.65));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 13px 16px;
+            margin: 0;
+            border: 1.5px solid rgba(203, 213, 225, 0.8);
+            border-radius: 13px;
+            cursor: pointer;
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.22s ease;
+        }
+        .option:hover {
+            background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(255, 255, 255, 0.95));
+            border-color: var(--primary);
+            color: #0369a1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.16);
+        }
+        .option:has(input[type="radio"]:checked) {
+            background: linear-gradient(135deg, rgba(224, 242, 254, 0.98), rgba(207, 250, 254, 0.92));
+            border-color: var(--primary);
+            color: #0c4a6e;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22), inset 0 0 0 1px rgba(2, 132, 199, 0.35);
+            transform: translateY(-1px);
+        }
+        .option input[type="radio"] {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Marksheet (Crisp Certificate Style) */
+        .marksheet {
+            border: 6px double #0284c7;
+            border-radius: 14px;
+            padding: 26px;
+            background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+            color: #0f172a;
+            box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
+            text-align: center;
+        }
+        .marksheet .org-name { color: #0369a1; }
+        .marksheet .school-name { color: #0f172a; }
+        .ms-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--indigo), var(--primary));
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 10px 0 18px 0;
+        }
+        .ms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 20px 0;
+            background: #fff;
+        }
+        .ms-table th, .ms-table td {
+            border: 1px solid #bae6fd;
+            padding: 10px 14px;
+            font-size: 15.5px;
+            text-align: left;
+            color: #0f172a;
+        }
+        .ms-table th {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            width: 45%;
+        }
+        .ms-status-box {
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+        .pass-box {
+            background: #ecfdf5;
+            color: #047857;
+            border: 2px solid #10b981;
+        }
+        .fail-box {
+            background: #fff1f2;
+            color: #be123c;
+            border: 2px solid #e11d48;
+        }
+        .ms-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 10px;
+            font-size: 14px;
+            color: #334155;
+            font-weight: bold;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-group .btn {
+            flex: 1;
+            min-width: 180px;
+        }
+        .hidden { display: none; }
+        .footer {
+            text-align: center;
+            margin-top: 26px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12.5px;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        @media print {
+            body { background: #fff !important; padding: 0; }
+            .bg-decor { display: none !important; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; border: none; background: #fff; }
+            .container::before, .header-box, .btn-group, .footer { display: none !important; }
+            .marksheet { border: 6px double #0284c7; box-shadow: none; }
+        }
+
+        /* मोबाईलवरही बॅकग्राउंड थीम व चित्रे स्पष्ट दिसण्यासाठी */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 10px;
+                background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+            }
+            .container {
+                padding: 18px 14px;
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.76), rgba(240, 249, 255, 0.60));
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .school-name { font-size: 20px; }
+            .timer-top { font-size: 13.5px; }
+            .bg-decor {
+                opacity: 0.85;
+            }
+            .bg-decor svg {
+                width: 100%;
+                height: 100%;
+                transform: scale(1.15);
+                transform-origin: center center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+<!-- लाईट थीममधील संगणकाचे सुबक व आकर्षक बॅकग्राउंड डिझाईन (Offline Inline SVG) -->
+<div class="bg-decor" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="softBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.08"/>
+            </linearGradient>
+            <linearGradient id="softIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.07"/>
+            </linearGradient>
+            <linearGradient id="softGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#059669" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.06"/>
+            </linearGradient>
+        </defs>
+
+        <!-- हलक्या सर्किट रेषा (Subtle Circuit Paths) -->
+        <g stroke="#0284c7" stroke-opacity="0.12" stroke-width="2" fill="none">
+            <path d="M0 180 H140 L180 220 H290"/>
+            <circle cx="290" cy="220" r="4" fill="#0284c7" fill-opacity="0.22"/>
+            <path d="M1440 240 H1280 L1230 190 H1120"/>
+            <circle cx="1120" cy="190" r="4" fill="#0284c7" fill-opacity="0.22"/>
+            <path d="M0 720 H160 L210 670 H310"/>
+            <circle cx="310" cy="670" r="4" fill="#06b6d4" fill-opacity="0.25"/>
+            <path d="M1440 680 H1260 L1210 730 H1110"/>
+            <circle cx="1110" cy="730" r="4" fill="#4f46e5" fill-opacity="0.22"/>
+        </g>
+
+        <!-- १. मॉनिटर (Monitor) - वर डावीकडे -->
+        <g transform="translate(55, 55) rotate(-6)" opacity="0.9">
+            <rect x="0" y="0" width="150" height="100" rx="10" fill="url(#softBlue)" stroke="#0284c7" stroke-opacity="0.32" stroke-width="3"/>
+            <rect x="10" y="10" width="130" height="72" rx="5" fill="#ffffff" fill-opacity="0.55" stroke="#0284c7" stroke-opacity="0.2" stroke-width="1.5"/>
+            <!-- स्क्रीनवरील ग्राफिक -->
+            <rect x="24" y="24" width="52" height="8" rx="4" fill="#0284c7" fill-opacity="0.25"/>
+            <rect x="24" y="40" width="90" height="6" rx="3" fill="#06b6d4" fill-opacity="0.22"/>
+            <rect x="24" y="52" width="70" height="6" rx="3" fill="#06b6d4" fill-opacity="0.22"/>
+            <circle cx="112" cy="30" r="9" fill="#059669" fill-opacity="0.22"/>
+            <!-- स्टँड -->
+            <path d="M62 100 L56 122 H94 L88 100 Z" fill="url(#softBlue)" stroke="#0284c7" stroke-opacity="0.3" stroke-width="2"/>
+            <rect x="40" y="122" width="70" height="9" rx="4" fill="url(#softBlue)" stroke="#0284c7" stroke-opacity="0.3" stroke-width="2"/>
+        </g>
+
+        <!-- २. सीपीयू टॉवर (CPU Cabinet) - डावीकडे मध्यभागी -->
+        <g transform="translate(70, 310) rotate(4)" opacity="0.88">
+            <rect x="0" y="0" width="84" height="150" rx="10" fill="url(#softIndigo)" stroke="#4f46e5" stroke-opacity="0.3" stroke-width="3"/>
+            <rect x="14" y="18" width="56" height="10" rx="3" fill="#4f46e5" fill-opacity="0.2"/>
+            <rect x="14" y="36" width="56" height="10" rx="3" fill="#4f46e5" fill-opacity="0.16"/>
+            <circle cx="42" cy="76" r="13" fill="#ffffff" fill-opacity="0.55" stroke="#0284c7" stroke-opacity="0.35" stroke-width="2.5"/>
+            <circle cx="42" cy="76" r="4" fill="#0284c7" fill-opacity="0.4"/>
+            <rect x="18" y="106" width="48" height="4" rx="2" fill="#4f46e5" fill-opacity="0.22"/>
+            <rect x="18" y="116" width="48" height="4" rx="2" fill="#4f46e5" fill-opacity="0.22"/>
+            <rect x="18" y="126" width="48" height="4" rx="2" fill="#4f46e5" fill-opacity="0.22"/>
+        </g>
+
+        <!-- ३. कीबोर्ड (Keyboard) - खाली डावीकडे -->
+        <g transform="translate(45, 610) rotate(-7)" opacity="0.9">
+            <rect x="0" y="0" width="190" height="74" rx="10" fill="url(#softBlue)" stroke="#0284c7" stroke-opacity="0.32" stroke-width="3"/>
+            <!-- कीज (Keys) -->
+            <g fill="#ffffff" fill-opacity="0.65" stroke="#0284c7" stroke-opacity="0.25" stroke-width="1.2">
+                <rect x="14" y="14" width="16" height="12" rx="2"/>
+                <rect x="35" y="14" width="16" height="12" rx="2"/>
+                <rect x="56" y="14" width="16" height="12" rx="2"/>
+                <rect x="77" y="14" width="16" height="12" rx="2"/>
+                <rect x="98" y="14" width="16" height="12" rx="2"/>
+                <rect x="119" y="14" width="16" height="12" rx="2"/>
+                <rect x="140" y="14" width="16" height="12" rx="2"/>
+                <rect x="161" y="14" width="16" height="12" rx="2"/>
+
+                <rect x="14" y="31" width="22" height="12" rx="2"/>
+                <rect x="41" y="31" width="16" height="12" rx="2"/>
+                <rect x="62" y="31" width="16" height="12" rx="2"/>
+                <rect x="83" y="31" width="16" height="12" rx="2"/>
+                <rect x="104" y="31" width="16" height="12" rx="2"/>
+                <rect x="125" y="31" width="16" height="12" rx="2"/>
+                <rect x="146" y="31" width="31" height="12" rx="2"/>
+
+                <rect x="14" y="48" width="30" height="12" rx="2"/>
+                <rect x="49" y="48" width="88" height="12" rx="2"/>
+                <rect x="142" y="48" width="35" height="12" rx="2"/>
+            </g>
+        </g>
+
+        <!-- ४. लॅपटॉप (Laptop) - वर उजवीकडे -->
+        <g transform="translate(1200, 65) rotate(6)" opacity="0.9">
+            <rect x="18" y="0" width="136" height="88" rx="8" fill="url(#softGreen)" stroke="#059669" stroke-opacity="0.32" stroke-width="3"/>
+            <rect x="27" y="9" width="118" height="70" rx="4" fill="#ffffff" fill-opacity="0.55" stroke="#059669" stroke-opacity="0.2" stroke-width="1.5"/>
+            <!-- कोड / ब्रश आयकॉन -->
+            <path d="M52 44 L42 52 L52 60" stroke="#059669" stroke-opacity="0.38" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M120 44 L130 52 L120 60" stroke="#059669" stroke-opacity="0.38" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <line x1="92" y1="36" x2="80" y2="66" stroke="#0284c7" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+            <!-- बेस -->
+            <path d="M4 88 H168 L178 104 H-6 Z" fill="url(#softGreen)" stroke="#059669" stroke-opacity="0.32" stroke-width="2.5"/>
+        </g>
+
+        <!-- ५. माऊस (Mouse) - उजवीकडे मध्यभागी -->
+        <g transform="translate(1275, 325) rotate(-10)" opacity="0.9">
+            <path d="M35 -24 C35 -8, 42 -6, 42 8" stroke="#0284c7" stroke-opacity="0.28" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="0" y="6" width="78" height="118" rx="39" fill="url(#softBlue)" stroke="#0284c7" stroke-opacity="0.32" stroke-width="3"/>
+            <line x1="0" y1="54" x2="78" y2="54" stroke="#0284c7" stroke-opacity="0.26" stroke-width="2"/>
+            <line x1="39" y1="6" x2="39" y2="54" stroke="#0284c7" stroke-opacity="0.26" stroke-width="2"/>
+            <rect x="33" y="22" width="12" height="22" rx="6" fill="#ffffff" fill-opacity="0.7" stroke="#0284c7" stroke-opacity="0.35" stroke-width="2"/>
+        </g>
+
+        <!-- ६. प्रिंटर (Printer) - खाली उजवीकडे -->
+        <g transform="translate(1210, 610) rotate(5)" opacity="0.9">
+            <rect x="28" y="0" width="96" height="32" rx="4" fill="#ffffff" fill-opacity="0.6" stroke="#4f46e5" stroke-opacity="0.3" stroke-width="2.5"/>
+            <rect x="0" y="26" width="152" height="62" rx="10" fill="url(#softIndigo)" stroke="#4f46e5" stroke-opacity="0.32" stroke-width="3"/>
+            <circle cx="128" cy="46" r="5" fill="#059669" fill-opacity="0.4"/>
+            <rect x="28" y="64" width="96" height="40" rx="4" fill="#ffffff" fill-opacity="0.65" stroke="#4f46e5" stroke-opacity="0.3" stroke-width="2.5"/>
+            <line x1="42" y1="78" x2="110" y2="78" stroke="#4f46e5" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="42" y1="90" x2="94" y2="90" stroke="#4f46e5" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- ७. लहान मायक्रोचिप / स्टार / हेडफोन आयकॉन्स (Subtle Accents) -->
+        <g transform="translate(260, 480) rotate(-12)" opacity="0.65">
+            <rect x="10" y="10" width="44" height="44" rx="6" fill="url(#softBlue)" stroke="#0284c7" stroke-opacity="0.3" stroke-width="2"/>
+            <text x="32" y="38" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" fill="#0284c7" fill-opacity="0.45">CPU</text>
+        </g>
+        <g transform="translate(1125, 470) rotate(10)" opacity="0.65">
+            <circle cx="32" cy="32" r="26" fill="url(#softGreen)" stroke="#059669" stroke-opacity="0.3" stroke-width="2"/>
+            <text x="32" y="38" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="bold" fill="#059669" fill-opacity="0.45">0101</text>
+        </g>
+    </svg>
+</div>
+
+
+<div class="container">
+    <div class="header-box" id="main-header">
+        <div class="tech-pill">💻 COMPUTER EXAM PORTAL • ONLINE</div>
+        <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
+        <div class="org-name">संस्कृति संवर्धन मंडळ</div>
+        <h1 class="school-name">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</h1>
+        <div class="exam-title">संगणक ऑनलाइन परीक्षा डिसेंबर २०२६ (इयत्ता ५ वी ते ७ वी)</div>
+        <div class="meta-badges">
+            <span class="meta-badge">🎯 एकूण गुण: ४०</span>
+            <span class="meta-badge">⏱️ वेळ: ६० मिनिटे</span>
+            <span class="meta-badge">✅ सर्व प्रश्न अनिवार्य</span>
+            <span class="meta-badge">🔒 एकदाच परीक्षा</span>
+        </div>
+    </div>
+
+    <div id="start-screen">
+        <label for="studentName">विद्यार्थ्याचे पूर्ण नाव (Student Name):</label>
+        <input type="text" id="studentName" placeholder="येथे तुमचे पूर्ण नाव लिहा (उदा. स्वतःचे नाव वडिलांचे नाव आडनाव)" required>
+
+        <label for="studentClass">वर्ग निवडा (Select Class):</label>
+        <select id="studentClass">
+            <option value="">-- वर्ग निवडा --</option>
+            <option value="Class 5">इयत्ता ५ वी (Class 5)</option>
+            <option value="Class 6">इयत्ता ६ वी (Class 6)</option>
+            <option value="Class 7">इयत्ता ७ वी (Class 7)</option>
+        </select>
+
+        <label for="studentRoll">हजेरी क्रमांक (Roll No.):</label>
+        <input type="number" id="studentRoll" placeholder="उदा. 15" min="1" required>
+
+        <button class="btn" onclick="startExam()">🚀 परीक्षा सुरू करा (Start Exam)</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div class="timer-bar" id="timer-bar">
+            <div class="timer-top">
+                <span id="student-display"></span>
+                <span id="timer-display">वेळ शिल्लक: 60:00</span>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span id="progress-text">सोडवलेले प्रश्न: 0 / 40 (0%)</span>
+                    <span>ऑटो-सेव्ह चालू ●</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+        <div id="questions-container"></div>
+        <button class="btn" onclick="submitExam(false)">✅ परीक्षा सबमिट करा (Submit Exam)</button>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <div class="marksheet">
+            <img src="logo.png" alt="शाळेचा लोगो" class="school-logo" onerror="this.style.display='none'">
+            <div class="org-name">संस्कृति संवर्धन मंडळ</div>
+            <div class="school-name" style="font-size: 22px;">श्री छत्रपती शिवाजी ज्युनिअर बेसिक स्कूल, सगरोळी</div>
+            <div class="ms-badge">संगणक ऑनलाइन परीक्षा (इयत्ता ५ वी ते ७ वी) - गुणपत्रक (Marksheet)</div>
+
+            <table class="ms-table">
+                <tr>
+                    <th>विद्यार्थ्याचे नाव</th>
+                    <td id="ms-name"></td>
+                </tr>
+                <tr>
+                    <th>इयत्ता (Class)</th>
+                    <td id="ms-class-div"></td>
+                </tr>
+                <tr>
+                    <th>हजेरी क्रमांक (Roll No.)</th>
+                    <td id="ms-roll"></td>
+                </tr>
+                <tr>
+                    <th>परीक्षेची तारीख</th>
+                    <td id="ms-date"></td>
+                </tr>
+                <tr>
+                    <th>एकूण गुण</th>
+                    <td id="ms-total"></td>
+                </tr>
+                <tr>
+                    <th>बरोबर उत्तरे (मिळालेले गुण)</th>
+                    <td id="ms-score" style="font-weight: bold; color: #0369a1;"></td>
+                </tr>
+                <tr>
+                    <th>टक्केवारी (Percentage)</th>
+                    <td id="ms-percent" style="font-weight: bold;"></td>
+                </tr>
+                <tr>
+                    <th>श्रेणी (Grade)</th>
+                    <td id="ms-grade" style="font-weight: bold;"></td>
+                </tr>
+            </table>
+
+            <div id="ms-status" class="ms-status-box"></div>
+
+            <div class="ms-footer">
+                <span>दिनांक: <span id="ms-date-sign"></span></span>
+                <span>संगणक शिक्षक / मुख्याध्यापक स्वाक्षरी</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-print" onclick="window.print()">🖨️ गुणपत्रक प्रिंट / PDF सेव्ह करा</button>
+            <button class="btn btn-restart" onclick="location.reload()">🏠 बाहेर पडा (मुख्य पृष्ठ)</button>
+        </div>
+    </div>
+
+    <div class="footer">Created by Madhukar M. Girgaonkar</div>
+</div>
+
+<script>
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzdtCfxPmkyBA-aR_axmxiKVMiOQbYeqSmLzYRKtSK93-xUjUwm-exdnhYQctLhfa8tSA/exec";
+
+    // संपूर्ण ३०० द्विभाषिक (मराठी व इंग्रजी) बहुपर्यायी प्रश्न (इयत्ता ५ वी ते ७ वी: १०० सोपे, १०० मध्यम, १०० कठीण)
+    const allQuestions = [
+        {
+                "q": "संगणकाचा मेंदू कोणाला म्हणतात? / Which part is called the brain of the computer?",
+                "opts": [
+                        "मॉनिटर (Monitor)",
+                        "सीपीयू (CPU)",
+                        "माऊस (Mouse)",
+                        "कीबोर्ड (Keyboard)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "CPU चे पूर्ण नाव काय आहे? / What is the full form of CPU?",
+                "opts": [
+                        "Central Process Unit",
+                        "Central Processing Unit",
+                        "Computer Power Unit",
+                        "Control Print Unit"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "खालीलपैकी कोणते इनपुट डिव्हाईस आहे? / Which of the following is an input device?",
+                "opts": [
+                        "प्रिंटर (Printer)",
+                        "मॉनिटर (Monitor)",
+                        "कीबोर्ड (Keyboard)",
+                        "स्पीकर (Speaker)"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "खालीलपैकी कोणते आऊटपूट डिव्हाईस आहे? / Which of the following is an output device?",
+                "opts": [
+                        "माऊस (Mouse)",
+                        "स्कॅनर (Scanner)",
+                        "मायक्रोफोन (Microphone)",
+                        "प्रिंटर (Printer)"
+                ],
+                "ans": 3
+        },
+        {
+                "q": "कीबोर्डवरील सर्वात मोठी की कोणती? / Which is the longest key on the keyboard?",
+                "opts": [
+                        "Enter",
+                        "Spacebar",
+                        "Shift",
+                        "Backspace"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणक चालू करण्याच्या क्रियेला काय म्हणतात? / What is starting a computer called?",
+                "opts": [
+                        "Booting (बूटिंग)",
+                        "Shutdown (शटडाऊन)",
+                        "Printing (प्रिंटिंग)",
+                        "Saving (सेव्हिंग)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकावर गाणी ऐकण्यासाठी कशाचा वापर होतो? / What is used to listen to songs on a computer?",
+                "opts": [
+                        "मायक्रोफोन (Microphone)",
+                        "स्पीकर (Speaker)",
+                        "स्कॅनर (Scanner)",
+                        "कीबोर्ड (Keyboard)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "माऊसचे मुख्य काम काय असते? / What is the main function of a mouse?",
+                "opts": [
+                        "छपाई करणे (Printing)",
+                        "पॉइंट व क्लिक करणे (Point & Click)",
+                        "आवाज रेकॉर्ड करणे (Recording)",
+                        "कागद स्कॅन करणे (Scanning)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "डेस्कटॉपवरील छोट्या चित्रांना काय म्हणतात? / What are the small pictures on the desktop called?",
+                "opts": [
+                        "Icons (आयकॉन्स)",
+                        "Taskbar (टास्कबार)",
+                        "Wallpaper (वॉलपेपर)",
+                        "Cursor (कर्सर)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "डिलीट केलेल्या फाईल्स तात्पुरत्या कोठे जातात? / Where do deleted files go temporarily?",
+                "opts": [
+                        "My Computer",
+                        "Recycle Bin",
+                        "Control Panel",
+                        "Downloads"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाचे जनक म्हणून कोणाला ओळखले जाते? / Who is known as the Father of Computer?",
+                "opts": [
+                        "चार्ल्स बॅबेज (Charles Babbage)",
+                        "न्यूटन (Newton)",
+                        "एडिसन (Edison)",
+                        "आइन्स्टाईन (Einstein)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "नवीन ओळीवर जाण्यासाठी कोणती की दाबतात? / Which key is pressed to go to a new line?",
+                "opts": [
+                        "Spacebar",
+                        "Caps Lock",
+                        "Enter",
+                        "Esc"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "सर्व अक्षरे कॅपिटल टाईप करण्यासाठी कोणती की वापरतात? / Which key is used to type all letters in capital?",
+                "opts": [
+                        "Shift",
+                        "Caps Lock",
+                        "Tab",
+                        "Ctrl"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कर्सरच्या डावीकडील अक्षर खोडण्यासाठी कोणती की वापरतात? / Which key deletes the character to the left of the cursor?",
+                "opts": [
+                        "Delete",
+                        "Backspace",
+                        "Enter",
+                        "Home"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कर्सरच्या उजवीकडील अक्षर खोडण्यासाठी कोणती की वापरतात? / Which key deletes the character to the right of the cursor?",
+                "opts": [
+                        "Delete",
+                        "Backspace",
+                        "Spacebar",
+                        "End"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "वीज गेल्यास संगणकाला तात्पुरता वीज पुरवठा कोण करते? / What provides temporary power backup when electricity fails?",
+                "opts": [
+                        "CPU",
+                        "UPS",
+                        "ALU",
+                        "ROM"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कागदावरील मजकूर छापण्यासाठी काय वापरतात? / What is used to print text on paper?",
+                "opts": [
+                        "स्कॅनर (Scanner)",
+                        "प्रिंटर (Printer)",
+                        "वेबकॅम (Webcam)",
+                        "स्पीकर (Speaker)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "मॉनिटरवरील स्क्रीनवर दिसणाऱ्या प्रतीला काय म्हणतात? / What is the copy seen on the monitor screen called?",
+                "opts": [
+                        "Hard Copy",
+                        "Soft Copy",
+                        "Print Copy",
+                        "Ink Copy"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "प्रिंटरवरून कागदावर निघालेल्या प्रतीला काय म्हणतात? / What is the printed copy on paper called?",
+                "opts": [
+                        "Hard Copy",
+                        "Soft Copy",
+                        "Digital Copy",
+                        "Folder"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवर A ते Z अशी एकूण किती अक्षर कीज असतात? / How many alphabet keys (A-Z) are on a keyboard?",
+                "opts": [
+                        "24",
+                        "25",
+                        "26",
+                        "28"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Word हा कोणत्या प्रकारचा प्रोग्राम आहे? / What type of program is MS Word?",
+                "opts": [
+                        "वर्ड प्रोसेसर (Word Processor)",
+                        "स्प्रेडशीट (Spreadsheet)",
+                        "प्रेझेंटेशन (Presentation)",
+                        "ब्राउझर (Browser)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये फाईल सेव्ह (Save) करण्याची शॉर्टकट की कोणती? / What is the shortcut key to save a file in MS Word?",
+                "opts": [
+                        "Ctrl + P",
+                        "Ctrl + S",
+                        "Ctrl + C",
+                        "Ctrl + O"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये अक्षरे ठळक (Bold) करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key makes text bold in MS Word?",
+                "opts": [
+                        "Ctrl + I",
+                        "Ctrl + U",
+                        "Ctrl + B",
+                        "Ctrl + E"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Word मध्ये अक्षरे तिरकी (Italic) करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key makes text italic in MS Word?",
+                "opts": [
+                        "Ctrl + B",
+                        "Ctrl + I",
+                        "Ctrl + U",
+                        "Ctrl + L"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये अक्षरांखाली रेघ (Underline) मारण्यासाठी कोणती की वापरतात? / Which shortcut key underlines text in MS Word?",
+                "opts": [
+                        "Ctrl + U",
+                        "Ctrl + B",
+                        "Ctrl + I",
+                        "Ctrl + R"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मधील नवीन फाईल उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens a new file in MS Word?",
+                "opts": [
+                        "Ctrl + O",
+                        "Ctrl + N",
+                        "Ctrl + S",
+                        "Ctrl + P"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये मजकूर कॉपी (Copy) करण्याची शॉर्टकट की कोणती? / What is the shortcut key to copy text in MS Word?",
+                "opts": [
+                        "Ctrl + X",
+                        "Ctrl + V",
+                        "Ctrl + C",
+                        "Ctrl + Z"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Word मध्ये कॉपी केलेला मजकूर पेस्ट (Paste) करण्याची की कोणती? / Which key is used to paste copied text in MS Word?",
+                "opts": [
+                        "Ctrl + C",
+                        "Ctrl + V",
+                        "Ctrl + X",
+                        "Ctrl + P"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये मजकूर कट (Cut) करण्यासाठी कोणती की वापरतात? / Which shortcut key is used to cut text in MS Word?",
+                "opts": [
+                        "Ctrl + X",
+                        "Ctrl + C",
+                        "Ctrl + V",
+                        "Ctrl + A"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये संपूर्ण मजकूर निवडण्यासाठी (Select All) कोणती की वापरतात? / Which shortcut key selects all text in MS Word?",
+                "opts": [
+                        "Ctrl + S",
+                        "Ctrl + A",
+                        "Ctrl + E",
+                        "Ctrl + F"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मधील फाईल प्रिंट करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key prints a file in MS Word?",
+                "opts": [
+                        "Ctrl + S",
+                        "Ctrl + P",
+                        "Ctrl + N",
+                        "Ctrl + O"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "शेवटची कृती रद्द करण्यासाठी (Undo) कोणती शॉर्टकट की वापरतात? / Which shortcut key is used to Undo the last action?",
+                "opts": [
+                        "Ctrl + Y",
+                        "Ctrl + Z",
+                        "Ctrl + X",
+                        "Ctrl + C"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "रद्द केलेली कृती पुन्हा आणण्यासाठी (Redo) कोणती की वापरतात? / Which shortcut key is used to Redo an undone action?",
+                "opts": [
+                        "Ctrl + Z",
+                        "Ctrl + Y",
+                        "Ctrl + S",
+                        "Ctrl + A"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मधील Font Size कशात मोजतात? / In what unit is Font Size measured in MS Word?",
+                "opts": [
+                        "किलोग्रॅम (Kilograms)",
+                        "पॉईंट्स (Points)",
+                        "लिटर (Liters)",
+                        "किलोमीटर (Kilometers)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये अक्षरांचा रंग बदलण्यासाठी कोणता पर्याय वापरतात? / Which option is used to change text color in MS Word?",
+                "opts": [
+                        "Font Color",
+                        "Font Size",
+                        "Bold",
+                        "Underline"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये तयार केलेल्या फाईलला काय म्हणतात? / What is a file created in MS Word called?",
+                "opts": [
+                        "Workbook",
+                        "Document",
+                        "Presentation",
+                        "Database"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये सर्वात वरच्या पट्टीला जिथे फाईलचे नाव दिसते तिला काय म्हणतात? / What is the top bar displaying the file name called?",
+                "opts": [
+                        "Taskbar",
+                        "Title Bar",
+                        "Status Bar",
+                        "Scroll Bar"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "आधी सेव्ह केलेली Word फाईल उघडण्यासाठी कोणती की वापरतात? / Which shortcut key opens a saved Word file?",
+                "opts": [
+                        "Ctrl + N",
+                        "Ctrl + O",
+                        "Ctrl + P",
+                        "Ctrl + S"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये डॉक्युमेंटमध्ये चित्र (Picture) घालण्यासाठी कोणत्या टॅबवर क्लिक करतात? / Which tab is clicked to insert a picture in MS Word?",
+                "opts": [
+                        "Home",
+                        "Insert",
+                        "Review",
+                        "View"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये पॅरेग्राफ मध्यभागी (Center Align) आणण्यासाठी कोणती की वापरतात? / Which shortcut key center-aligns a paragraph in MS Word?",
+                "opts": [
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + E",
+                        "Ctrl + J"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel हा कोणत्या प्रकारचा प्रोग्राम आहे? / What type of program is MS Excel?",
+                "opts": [
+                        "वर्ड प्रोसेसर (Word Processor)",
+                        "स्प्रेडशीट (Spreadsheet)",
+                        "इमेज एडिटर (Image Editor)",
+                        "मीडिया प्लेयर (Media Player)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel च्या फाईलला काय म्हणतात? / What is an MS Excel file called?",
+                "opts": [
+                        "Document",
+                        "Workbook",
+                        "Slide",
+                        "Folder"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मधील एका पानाला काय म्हणतात? / What is a single page in MS Excel called?",
+                "opts": [
+                        "Worksheet",
+                        "Slide",
+                        "Page",
+                        "Table"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "Row आणि Column जिथे एकमेकांना छेदतात त्या लहान चौकोनाला काय म्हणतात? / What is the intersection of a Row and Column called?",
+                "opts": [
+                        "Box",
+                        "Cell (सेल)",
+                        "Sheet",
+                        "Grid"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये प्रत्येक फॉर्म्युला कोणत्या चिन्हाने सुरू होतो? / With which symbol does every formula start in MS Excel?",
+                "opts": [
+                        "+",
+                        "= (Equal)",
+                        "*",
+                        "#"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Columns कशाने दर्शवले जातात? / How are Columns labeled in MS Excel?",
+                "opts": [
+                        "अंक (Numbers: 1, 2, 3...)",
+                        "अक्षरे (Letters: A, B, C...)",
+                        "रोमन अंक (Roman)",
+                        "चिन्हे (Symbols)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Rows कशाने दर्शवल्या जातात? / How are Rows labeled in MS Excel?",
+                "opts": [
+                        "अक्षरे (Letters: A, B, C...)",
+                        "अंक (Numbers: 1, 2, 3...)",
+                        "चिन्हे (Symbols)",
+                        "रंग (Colors)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये बेरीज (Addition) करण्यासाठी कोणते फंक्शन वापरतात? / Which function is used for addition in MS Excel?",
+                "opts": [
+                        "=ADD()",
+                        "=SUM()",
+                        "=TOTAL()",
+                        "=PLUS()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये पहिल्या सेलचा पत्ता (Cell Address) काय असतो? / What is the address of the first cell in MS Excel?",
+                "opts": [
+                        "1A",
+                        "A1",
+                        "A0",
+                        "0A"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये नवीन वर्कबुक उघडण्याची शॉर्टकट की कोणती? / What is the shortcut key to open a new workbook?",
+                "opts": [
+                        "Ctrl + N",
+                        "Ctrl + S",
+                        "Ctrl + O",
+                        "Ctrl + P"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये सरासरी काढण्यासाठी कोणते फंक्शन वापरतात? / Which function calculates the average in MS Excel?",
+                "opts": [
+                        "=AVG()",
+                        "=AVERAGE()",
+                        "=MEAN()",
+                        "=MID()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये सर्वात मोठी संख्या शोधण्यासाठी कोणते फंक्शन वापरतात? / Which function finds the largest number in MS Excel?",
+                "opts": [
+                        "=MIN()",
+                        "=MAX()",
+                        "=HIGH()",
+                        "=BIG()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये सर्वात लहान संख्या शोधण्यासाठी कोणते फंक्शन वापरतात? / Which function finds the smallest number in MS Excel?",
+                "opts": [
+                        "=SMALL()",
+                        "=MIN()",
+                        "=LOW()",
+                        "=MAX()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये गुणाकारासाठी कोणते चिन्ह वापरतात? / Which symbol is used for multiplication in MS Excel?",
+                "opts": [
+                        "×",
+                        "*",
+                        "#",
+                        "/"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये भागाकारासाठी कोणते चिन्ह वापरतात? / Which symbol is used for division in MS Excel?",
+                "opts": [
+                        "\",
+                        "/",
+                        "%",
+                        "*"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाच्या मेमरीचे सर्वात लहान एकक कोणते? / Which is the smallest unit of computer memory?",
+                "opts": [
+                        "Byte",
+                        "Bit",
+                        "KB",
+                        "MB"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "१ बाईट (1 Byte) म्हणजे किती बिट्स? / 1 Byte is equal to how many bits?",
+                "opts": [
+                        "4",
+                        "8",
+                        "16",
+                        "32"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "१ किलोबाईट (1 KB) म्हणजे किती बाईट्स? / 1 Kilobyte (1 KB) is equal to how many bytes?",
+                "opts": [
+                        "1000",
+                        "1024",
+                        "512",
+                        "2048"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाला समजणारी बायनरी भाषा कोणत्या अंकांची असते? / Which digits are used in binary language?",
+                "opts": [
+                        "1 आणि 2 (1 and 2)",
+                        "0 आणि 1 (0 and 1)",
+                        "0 आणि 9 (0 and 9)",
+                        "A आणि B (A and B)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "खालीलपैकी कोणती ऑपरेटिंग सिस्टीम (OS) आहे? / Which of the following is an Operating System?",
+                "opts": [
+                        "MS Word",
+                        "Windows",
+                        "MS Excel",
+                        "Paint"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाच्या ज्या भागांना आपण स्पर्श करू शकतो त्यांना काय म्हणतात? / What are the physical parts of a computer we can touch called?",
+                "opts": [
+                        "Software (सॉफ्टवेअर)",
+                        "Hardware (हार्डवेअर)",
+                        "Virus (व्हायरस)",
+                        "Data (डेटा)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकातील प्रोग्राम्स व अॅप्सना काय म्हणतात? / What are computer programs and apps called?",
+                "opts": [
+                        "Hardware (हार्डवेअर)",
+                        "Software (सॉफ्टवेअर)",
+                        "Cables (केबल्स)",
+                        "Devices (डिव्हाईसेस)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "RAM चे पूर्ण नाव काय आहे? / What is the full form of RAM?",
+                "opts": [
+                        "Random Access Memory",
+                        "Read Access Memory",
+                        "Run All Memory",
+                        "Rapid Action Memory"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "ROM चे पूर्ण नाव काय आहे? / What is the full form of ROM?",
+                "opts": [
+                        "Read Only Memory",
+                        "Random Only Memory",
+                        "Run Only Memory",
+                        "Read Output Memory"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "माहिती एका संगणकावरून दुसऱ्या संगणकावर नेण्यासाठी काय वापरतात? / What is used to transfer data from one computer to another?",
+                "opts": [
+                        "कीबोर्ड (Keyboard)",
+                        "पेन ड्राईव्ह (Pen Drive)",
+                        "स्पीकर (Speaker)",
+                        "मॉनिटर (Monitor)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "USB चे पूर्ण नाव काय आहे? / What is the full form of USB?",
+                "opts": [
+                        "Universal Serial Bus",
+                        "United System Bus",
+                        "Ultra Serial Board",
+                        "Universal System Box"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "WWW चे पूर्ण नाव काय आहे? / What is the full form of WWW?",
+                "opts": [
+                        "World Wide Web",
+                        "World Web Wide",
+                        "Wide World Web",
+                        "Web World Wide"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "Email चे पूर्ण नाव काय आहे? / What is the full form of Email?",
+                "opts": [
+                        "Easy Mail",
+                        "Electronic Mail",
+                        "Express Mail",
+                        "Electric Mail"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "गुगल (Google) हे काय आहे? / What is Google?",
+                "opts": [
+                        "सर्च इंजिन (Search Engine)",
+                        "हार्डवेअर (Hardware)",
+                        "प्रिंटर (Printer)",
+                        "कीबोर्ड (Keyboard)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाला व्हायरसपासून वाचवण्यासाठी काय वापरतात? / What is used to protect a computer from viruses?",
+                "opts": [
+                        "MS Paint",
+                        "Antivirus (अँटीव्हायरस)",
+                        "Notepad",
+                        "Calculator"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कीबोर्डवर F1 ते F12 या कीजना काय म्हणतात? / What are keys F1 to F12 on a keyboard called?",
+                "opts": [
+                        "Function Keys",
+                        "Arrow Keys",
+                        "Number Keys",
+                        "Toggle Keys"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कीबोर्डवर एकूण किती अॅरो कीज (Arrow Keys) असतात? / How many arrow keys are on a keyboard?",
+                "opts": [
+                        "2 (२)",
+                        "4 (४)",
+                        "6 (६)",
+                        "8 (८)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "डेस्कटॉपच्या सर्वात खालच्या पट्टीला काय म्हणतात? / What is the bottom bar on the desktop called?",
+                "opts": [
+                        "Title Bar",
+                        "Taskbar",
+                        "Menu Bar",
+                        "Scroll Bar"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "लॅपटॉपवर माऊसऐवजी कोणता भाग वापरला जातो? / Which part is used instead of a mouse on a laptop?",
+                "opts": [
+                        "Touchpad (टचपॅड)",
+                        "Speaker (स्पीकर)",
+                        "Webcam (वेबकॅम)",
+                        "Scanner (स्कॅनर)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "व्हिडिओ कॉल करताना आपला चेहरा दाखवण्यासाठी कोणते साधन वापरतात? / Which device shows your face during a video call?",
+                "opts": [
+                        "स्पीकर (Speaker)",
+                        "वेबकॅम (Webcam)",
+                        "प्रिंटर (Printer)",
+                        "प्लॉटर (Plotter)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये मजकूर डाव्या बाजूला (Left Align) ठेवण्यासाठी कोणती की वापरतात? / Which key aligns text to the left in MS Word?",
+                "opts": [
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + E",
+                        "Ctrl + J"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये मजकूर उजव्या बाजूला (Right Align) ठेवण्यासाठी कोणती की वापरतात? / Which key aligns text to the right in MS Word?",
+                "opts": [
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + E",
+                        "Ctrl + J"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये चुकीचे स्पेलिंग कोणत्या रंगाच्या नागमोडी रेषेने दिसते? / Which color wavy line marks spelling errors in MS Word?",
+                "opts": [
+                        "हिरव्या (Green)",
+                        "लाल (Red)",
+                        "निळ्या (Blue)",
+                        "पिवळ्या (Yellow)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये मजकूर शोधण्यासाठी (Find) कोणती शॉर्टकट की वापरतात? / Which shortcut key finds text in MS Word?",
+                "opts": [
+                        "Ctrl + F",
+                        "Ctrl + H",
+                        "Ctrl + G",
+                        "Ctrl + D"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये पानाला चौकट (Page Border) घालण्यासाठी कोणत्या टॅबमध्ये जातात? / Which tab is used to add a Page Border in MS Word?",
+                "opts": [
+                        "Design / Page Layout",
+                        "Home",
+                        "View",
+                        "Mailings"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये डिफॉल्ट फाईलचे नाव काय असते? / What is the default file name in MS Excel?",
+                "opts": [
+                        "Document1",
+                        "Book1",
+                        "Sheet1",
+                        "Untitled"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Active Cell ला काय ओळख असते? / How is an Active Cell identified in MS Excel?",
+                "opts": [
+                        "जाड बॉर्डर (Thick Border)",
+                        "लाल रंग (Red Color)",
+                        "तिरकी रेघ (Slanted Line)",
+                        "काही नाही (None)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये संख्या डिफॉल्ट कोणत्या बाजूला असतात? / How are numbers aligned by default in MS Excel?",
+                "opts": [
+                        "डाव्या (Left)",
+                        "उजव्या (Right)",
+                        "मध्यभागी (Center)",
+                        "वरती (Top)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये मजकूर (Text) डिफॉल्ट कोणत्या बाजूला राहतो? / How is text aligned by default in MS Excel?",
+                "opts": [
+                        "डाव्या (Left)",
+                        "उजव्या (Right)",
+                        "मध्यभागी (Center)",
+                        "खाली (Bottom)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये सेलमधील माहिती पुसण्यासाठी कोणती की वापरतात? / Which key clears the contents of a cell in MS Excel?",
+                "opts": [
+                        "Enter",
+                        "Delete",
+                        "Shift",
+                        "Tab"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये बेरीज करण्यासाठी Home टॅबवर कोणते बटण असते? / Which button on the Home tab adds numbers quickly in MS Excel?",
+                "opts": [
+                        "AutoSum (Σ)",
+                        "Sort",
+                        "Filter",
+                        "Wrap Text"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये आलेख (Chart) काढण्यासाठी कोणत्या टॅबवर क्लिक करतात? / Which tab is clicked to insert a Chart in MS Excel?",
+                "opts": [
+                        "Home",
+                        "Insert",
+                        "Data",
+                        "View"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये माहिती चढत्या किंवा उतरत्या क्रमाने लावणे याला काय म्हणतात? / Arranging data in ascending or descending order is called?",
+                "opts": [
+                        "Sorting",
+                        "Formatting",
+                        "Merging",
+                        "Printing"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये वर्कबुक सेव्ह करण्याची शॉर्टकट की कोणती? / What is the shortcut key to save a workbook in MS Excel?",
+                "opts": [
+                        "Ctrl + S",
+                        "Ctrl + P",
+                        "Ctrl + Z",
+                        "Ctrl + X"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये एका सेलमधून पुढच्या सेलमध्ये जाण्यासाठी कोणती की वापरतात? / Which key moves to the next cell in MS Excel?",
+                "opts": [
+                        "Tab",
+                        "Backspace",
+                        "Esc",
+                        "Caps Lock"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कागदावरील फोटो संगणकात घेण्यासाठी कोणते डिव्हाईस वापरतात? / Which device transfers a paper photo into a computer?",
+                "opts": [
+                        "Printer (प्रिंटर)",
+                        "Scanner (स्कॅनर)",
+                        "Speaker (स्पीकर)",
+                        "Monitor (मॉनिटर)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "मॉनिटरला दुसरे काय नाव आहे? / What is another name for a Monitor?",
+                "opts": [
+                        "VDU",
+                        "CPU",
+                        "ALU",
+                        "UPS"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणक ज्या क्रमाने काम करतो तो योग्य क्रम (IPO Cycle) कोणता? / What is the correct order of the IPO Cycle?",
+                "opts": [
+                        "Input-Process-Output",
+                        "Output-Input-Process",
+                        "Process-Input-Output",
+                        "Input-Output-Process"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "विंडोजमध्ये फाईलचे नाव बदलण्यासाठी कोणती फंक्शन की वापरतात? / Which function key renames a file in Windows?",
+                "opts": [
+                        "F1",
+                        "F2",
+                        "F5",
+                        "F12"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणक स्क्रीन रिफ्रेश (Refresh) करण्यासाठी कोणती की वापरतात? / Which key refreshes the computer screen?",
+                "opts": [
+                        "F2",
+                        "F5",
+                        "F1",
+                        "F4"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "प्रोग्राममध्ये मदत (Help) मिळवण्यासाठी कोणती फंक्शन की वापरतात? / Which function key opens Help in a program?",
+                "opts": [
+                        "F1",
+                        "F2",
+                        "F5",
+                        "F10"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "चालू असलेली विंडो बंद करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key closes the active window?",
+                "opts": [
+                        "Alt + F4",
+                        "Ctrl + S",
+                        "Ctrl + P",
+                        "Shift + A"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "फाईल कायमची डिलीट करण्यासाठी (Recycle Bin मध्ये न जाता) कोणती की वापरतात? / Which shortcut permanently deletes a file?",
+                "opts": [
+                        "Delete",
+                        "Shift + Delete",
+                        "Ctrl + Delete",
+                        "Alt + Delete"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "मॉनिटरच्या स्क्रीनवरील छोट्या ठिपक्यांना जे चित्र बनवतात त्यांना काय म्हणतात? / What are the tiny dots forming an image on a screen called?",
+                "opts": [
+                        "Pixels (पिक्सेल्स)",
+                        "Bits (बिट्स)",
+                        "Bytes (बाईट्स)",
+                        "Dots (डॉट्स)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "इंटरनेटमुळे जगभरातील संगणक एकमेकांशी कसे जोडले जातात? / How are computers worldwide connected via the Internet?",
+                "opts": [
+                        "नेटवर्कद्वारे (Through Network)",
+                        "प्रिंटरद्वारे (By Printer)",
+                        "माऊसद्वारे (By Mouse)",
+                        "स्कॅनरद्वारे (By Scanner)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "CPU चे तीन मुख्य भाग कोणते? / What are the three main parts of a CPU?",
+                "opts": [
+                        "ALU, CU, MU",
+                        "RAM, ROM, UPS",
+                        "LED, LCD, CRT",
+                        "HDD, SSD, USB"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "CPU मधील गणिती व तार्किक क्रिया कोणता भाग करतो? / Which part of CPU performs arithmetic & logic operations?",
+                "opts": [
+                        "CU",
+                        "ALU",
+                        "MU",
+                        "ROM"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "१ मेगाबाईट (1 MB) म्हणजे किती किलोबाईट्स? / 1 Megabyte (1 MB) is equal to how many Kilobytes?",
+                "opts": [
+                        "1000 KB",
+                        "1024 KB",
+                        "512 KB",
+                        "2048 KB"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "१ गिगाबाईट (1 GB) म्हणजे किती मेगाबाईट्स? / 1 Gigabyte (1 GB) is equal to how many Megabytes?",
+                "opts": [
+                        "1000 MB",
+                        "1024 MB",
+                        "512 MB",
+                        "256 MB"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणकाची कोणती मेमरी तात्पुरती असते? / Which computer memory is temporary (volatile)?",
+                "opts": [
+                        "ROM",
+                        "RAM",
+                        "Hard Disk",
+                        "Pen Drive"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "खालीलपैकी कोणती मेमरी कायमस्वरूपी असते? / Which of the following memory is permanent (non-volatile)?",
+                "opts": [
+                        "RAM",
+                        "ROM",
+                        "Cache",
+                        "Register"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "LCD चे पूर्ण नाव काय आहे? / What is the full form of LCD?",
+                "opts": [
+                        "Liquid Crystal Display",
+                        "Light Clear Display",
+                        "Long Crystal Diode",
+                        "Low Cost Display"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "LED चे पूर्ण नाव काय आहे? / What is the full form of LED?",
+                "opts": [
+                        "Light Emitting Diode",
+                        "Liquid Energy Display",
+                        "Long Electronic Device",
+                        "Light Energy Diode"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "प्रिंटरचा वेग कशामध्ये मोजला जातो? / How is the speed of a printer measured?",
+                "opts": [
+                        "DPI",
+                        "PPM (Pages Per Minute)",
+                        "GB",
+                        "Hz"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "DPI चे पूर्ण नाव काय आहे? (प्रिंटरच्या गुणवत्तेसाठी) / What is the full form of DPI (for printer quality)?",
+                "opts": [
+                        "Dots Per Inch",
+                        "Data Per Input",
+                        "Display Per Image",
+                        "Disk Print Info"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणता नॉन-इम्पॅक्ट प्रिंटर आहे? / Which of the following is a Non-Impact printer?",
+                "opts": [
+                        "Dot Matrix",
+                        "Laser Printer",
+                        "Daisy Wheel",
+                        "Line Printer"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "बँकेतील चेक वाचण्यासाठी कोणते इनपुट डिव्हाईस वापरतात? / Which input device is used to read bank cheques?",
+                "opts": [
+                        "OMR",
+                        "MICR",
+                        "OCR",
+                        "Barcode Reader"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "मॉलमधील वस्तूंवरील काळ्या रेषा वाचण्यासाठी काय वापरतात? / What is used to read black lines (barcodes) on products in malls?",
+                "opts": [
+                        "Barcode Reader",
+                        "Joystick",
+                        "Plotter",
+                        "Scanner"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "मोठे नकाशे आणि बॅनर छापण्यासाठी कोणते आऊटपूट साधन वापरतात? / Which output device is used to print large maps and banners?",
+                "opts": [
+                        "Printer",
+                        "Plotter",
+                        "Projector",
+                        "Speaker"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कीबोर्डवरील Ctrl, Alt आणि Shift कीजना काय म्हणतात? / What are Ctrl, Alt, and Shift keys on a keyboard called?",
+                "opts": [
+                        "Toggle Keys",
+                        "Modifier Keys",
+                        "Function Keys",
+                        "Navigation Keys"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "Caps Lock, Num Lock आणि Scroll Lock या कीजना काय म्हणतात? / What are Caps Lock, Num Lock, and Scroll Lock keys called?",
+                "opts": [
+                        "Toggle Keys",
+                        "Modifier Keys",
+                        "Function Keys",
+                        "Arrow Keys"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कर्सर थेट ओळीच्या सुरुवातीला नेण्यासाठी कोणती की वापरतात? / Which key moves the cursor directly to the beginning of a line?",
+                "opts": [
+                        "End",
+                        "Home",
+                        "Page Up",
+                        "Tab"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "कर्सर थेट ओळीच्या शेवटी नेण्यासाठी कोणती की वापरतात? / Which key moves the cursor directly to the end of a line?",
+                "opts": [
+                        "Home",
+                        "End",
+                        "Page Down",
+                        "Shift"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "संगणक प्रोग्राममधील चुकीला किंवा तांत्रिक दोषाला काय म्हणतात? / What is an error or technical fault in a computer program called?",
+                "opts": [
+                        "Bug",
+                        "Virus",
+                        "Spam",
+                        "Cookie"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खालीलपैकी कोणता संगणकाचा सर्वात वेगवान प्रकार आहे? / Which of the following is the fastest type of computer?",
+                "opts": [
+                        "Micro",
+                        "Mini",
+                        "Mainframe",
+                        "Super Computer"
+                ],
+                "ans": 3
+        },
+        {
+                "q": "MS Word (2007+) फाईलचे डिफॉल्ट एक्सटेंशन काय असते? / What is the default file extension of MS Word (2007+)?",
+                "opts": [
+                        ".txt",
+                        ".docx",
+                        ".xlsx",
+                        ".pptx"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये दोन्ही बाजूंनी मजकूर सरळ रेषेत (Justify) ठेवण्यासाठी कोणती की वापरतात? / Which shortcut key justifies text in MS Word?",
+                "opts": [
+                        "Ctrl + L",
+                        "Ctrl + R",
+                        "Ctrl + E",
+                        "Ctrl + J"
+                ],
+                "ans": 3
+        },
+        {
+                "q": "MS Word मध्ये एका शब्दाच्या जागी दुसरा शब्द बदलण्यासाठी (Replace) कोणती की वापरतात? / Which shortcut key opens Replace in MS Word?",
+                "opts": [
+                        "Ctrl + F",
+                        "Ctrl + H",
+                        "Ctrl + R",
+                        "Ctrl + G"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "H₂O मधील '2' खाली लिहिण्यासाठी MS Word मध्ये कोणता पर्याय वापरतात? / Which option is used to write '2' below in H₂O in MS Word?",
+                "opts": [
+                        "Superscript",
+                        "Subscript",
+                        "Strikethrough",
+                        "Drop Cap"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "a² मधील '2' वर लिहिण्यासाठी MS Word मध्ये कोणता पर्याय वापरतात? / Which option is used to write '2' above in a² in MS Word?",
+                "opts": [
+                        "Subscript",
+                        "Superscript",
+                        "Bold",
+                        "Italic"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Save As डायलॉग बॉक्स उघडण्याची फंक्शन की कोणती? / Which function key opens the Save As dialog box in MS Word?",
+                "opts": [
+                        "F5",
+                        "F7",
+                        "F12",
+                        "F1"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Word मध्ये Spelling & Grammar तपासण्याची फंक्शन की कोणती? / Which function key checks Spelling & Grammar in MS Word?",
+                "opts": [
+                        "F5",
+                        "F7",
+                        "F9",
+                        "F11"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये उभ्या पानाला आडवे करण्याच्या सेटिंगला काय म्हणतात? / What is changing a page from Portrait to Landscape called?",
+                "opts": [
+                        "Margin",
+                        "Orientation",
+                        "Size",
+                        "Columns"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये पानाच्या चारही बाजूंनी सोडलेल्या कोऱ्या जागेला काय म्हणतात? / What is the blank space around all four sides of a page called?",
+                "opts": [
+                        "Margins",
+                        "Gutter",
+                        "Indent",
+                        "Spacing"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये प्रत्येक पानाच्या वरच्या बाजूला येणाऱ्या मजकुराला काय म्हणतात? / What is the text appearing at the top of every page called?",
+                "opts": [
+                        "Footer",
+                        "Header",
+                        "Caption",
+                        "Watermark"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये प्रत्येक पानाच्या तळाशी येणाऱ्या मजकुराला काय म्हणतात? / What is the text appearing at the bottom of every page called?",
+                "opts": [
+                        "Header",
+                        "Footer",
+                        "Footnote",
+                        "Title"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये दोन ओळींमधील अंतर बदलण्यासाठी काय वापरतात? / What is used to change the space between two lines in MS Word?",
+                "opts": [
+                        "Line Spacing",
+                        "Font Size",
+                        "Zoom",
+                        "Margins"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये एका मजकुराची फॉरमॅटिंग दुसरीकडे कॉपी करण्यासाठी काय वापरतात? / What is used to copy formatting from one text to another?",
+                "opts": [
+                        "Format Painter",
+                        "Cut-Paste",
+                        "Copy-Paste",
+                        "Clear Formatting"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Hyperlink घालण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a Hyperlink in MS Word?",
+                "opts": [
+                        "Ctrl + H",
+                        "Ctrl + K",
+                        "Ctrl + L",
+                        "Ctrl + J"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Page Break घालण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a Page Break in MS Word?",
+                "opts": [
+                        "Ctrl + Enter",
+                        "Shift + Enter",
+                        "Alt + Enter",
+                        "Ctrl + Space"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये पानाच्या मागे फिकट अक्षरात दिसणाऱ्या मजकुराला काय म्हणतात? / What is the faint text or image behind the page content called?",
+                "opts": [
+                        "Header",
+                        "Watermark",
+                        "Border",
+                        "ClipArt"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Table घालण्याचा पर्याय कोणत्या टॅबमध्ये असतो? / In which tab is the option to insert a Table found in MS Word?",
+                "opts": [
+                        "Home",
+                        "Insert",
+                        "Layout",
+                        "View"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Font Dialog Box उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the Font dialog box in MS Word?",
+                "opts": [
+                        "Ctrl + D",
+                        "Ctrl + F",
+                        "Ctrl + B",
+                        "Ctrl + G"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये एकाच शब्दाचे समानार्थी शब्द पाहण्यासाठी काय वापरतात? / Which tool finds synonyms of a word in MS Word?",
+                "opts": [
+                        "Spelling",
+                        "Thesaurus (Shift + F7)",
+                        "Word Count",
+                        "Translate"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Print Preview पाहण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens Print Preview in MS Word?",
+                "opts": [
+                        "Ctrl + F2",
+                        "Ctrl + F1",
+                        "Alt + F4",
+                        "Shift + F5"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel (2007+) फाईलचे डिफॉल्ट एक्सटेंशन काय असते? / What is the default file extension of MS Excel (2007+)?",
+                "opts": [
+                        ".docx",
+                        ".xlsx",
+                        ".pptx",
+                        ".accdb"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये संख्या असलेले सेल्स मोजण्यासाठी कोणते फंक्शन वापरतात? / Which function counts cells containing numbers in MS Excel?",
+                "opts": [
+                        "=COUNT()",
+                        "=SUM()",
+                        "=TOTAL()",
+                        "=LEN()"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये रिकामे नसलेले सेल्स मोजण्यासाठी कोणते फंक्शन वापरतात? / Which function counts non-empty cells in MS Excel?",
+                "opts": [
+                        "=COUNT()",
+                        "=COUNTA()",
+                        "=COUNTBLANK()",
+                        "=SUM()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये रिकामे सेल्स मोजण्यासाठी कोणते फंक्शन वापरतात? / Which function counts empty cells in MS Excel?",
+                "opts": [
+                        "=COUNT()",
+                        "=COUNTA()",
+                        "=COUNTBLANK()",
+                        "=EMPTY()"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये अनेक सेल्स एकत्र करून एकच मोठा सेल बनवणे याला काय म्हणतात? / What is combining multiple cells into one called?",
+                "opts": [
+                        "Wrap Text",
+                        "Merge Cells",
+                        "Split Cells",
+                        "Freeze Panes"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये एका सेलमधील मोठा मजकूर अनेक ओळींत दाखवण्यासाठी काय वापरतात? / What displays long text on multiple lines in one cell?",
+                "opts": [
+                        "Merge & Center",
+                        "Wrap Text",
+                        "Orientation",
+                        "Filter"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये चालू सेल एडिट करण्यासाठी कोणती फंक्शन की वापरतात? / Which function key edits the active cell in MS Excel?",
+                "opts": [
+                        "F1",
+                        "F2",
+                        "F4",
+                        "F5"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये आजची तारीख घालण्याची शॉर्टकट की कोणती? / What is the shortcut key to insert today's date in MS Excel?",
+                "opts": [
+                        "Ctrl + ;",
+                        "Ctrl + Shift + ;",
+                        "Ctrl + D",
+                        "Ctrl + T"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये सध्याची वेळ घालण्याची शॉर्टकट की कोणती? / What is the shortcut key to insert current time in MS Excel?",
+                "opts": [
+                        "Ctrl + ;",
+                        "Ctrl + Shift + ;",
+                        "Ctrl + :",
+                        "Alt + T"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये सेलमधील फॉर्म्युला कोठे स्पष्ट दिसतो? / Where is the formula of a cell displayed clearly in MS Excel?",
+                "opts": [
+                        "Title Bar",
+                        "Formula Bar",
+                        "Status Bar",
+                        "Name Box"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Active Cell चा पत्ता कोठे दिसतो? / Where is the address of the Active Cell shown in MS Excel?",
+                "opts": [
+                        "Formula Bar",
+                        "Name Box",
+                        "Status Bar",
+                        "Title Bar"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये स्क्रोल करताना वरची हेडिंग ओळ स्थिर ठेवण्यासाठी काय वापरतात? / What keeps the header row fixed while scrolling in Excel?",
+                "opts": [
+                        "Freeze Panes",
+                        "Split",
+                        "Hide",
+                        "Lock Cell"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये फक्त ठराविक अटी पूर्ण करणारी माहिती पाहण्यासाठी काय वापरतात? / What is used to view only data meeting specific criteria?",
+                "opts": [
+                        "Sort",
+                        "Filter",
+                        "Wrap Text",
+                        "Merge"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये A1 पासून A10 पर्यंतची रेंज कशी लिहितात? / How is the range from A1 to A10 written in MS Excel?",
+                "opts": [
+                        "A1-A10",
+                        "A1:A10",
+                        "A1;A10",
+                        "A1..A10"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये सर्व डेटा टेबलमध्ये रूपांतरित करण्याची शॉर्टकट की कोणती? / Which shortcut key converts data into a Table in MS Excel?",
+                "opts": [
+                        "Ctrl + T",
+                        "Ctrl + B",
+                        "Ctrl + D",
+                        "Ctrl + M"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये फिल्टर चालू/बंद करण्याची शॉर्टकट की कोणती? / Which shortcut key toggles Filter on/off in MS Excel?",
+                "opts": [
+                        "Ctrl + Shift + L",
+                        "Ctrl + F",
+                        "Ctrl + Shift + F",
+                        "Alt + F"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये मजकूर एकाच सेलमध्ये नवीन ओळीवर नेण्यासाठी कोणती की वापरतात? / Which key starts a new line within the same cell in Excel?",
+                "opts": [
+                        "Enter",
+                        "Alt + Enter",
+                        "Shift + Enter",
+                        "Ctrl + Enter"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये फक्त आजची तारीख आपोआप येण्यासाठी कोणते फंक्शन वापरतात? / Which function automatically returns today's date in Excel?",
+                "opts": [
+                        "=DATE()",
+                        "=TODAY()",
+                        "=NOW()",
+                        "=DAY()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये तारीख व वेळ दोन्ही आपोआप येण्यासाठी कोणते फंक्शन वापरतात? / Which function returns both current date and time in Excel?",
+                "opts": [
+                        "=TODAY()",
+                        "=TIME()",
+                        "=NOW()",
+                        "=DATE()"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये मजकुरातील अक्षरे मोठ्या करण्यासाठी कोणते फंक्शन वापरतात? / Which function converts text to uppercase in MS Excel?",
+                "opts": [
+                        "=LOWER()",
+                        "=UPPER()",
+                        "=PROPER()",
+                        "=LEN()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "LAN चे पूर्ण नाव काय आहे? / What is the full form of LAN?",
+                "opts": [
+                        "Local Area Network",
+                        "Large Area Network",
+                        "Long Access Network",
+                        "Local Access Node"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "WAN चे पूर्ण नाव काय आहे? / What is the full form of WAN?",
+                "opts": [
+                        "Wide Area Network",
+                        "Web Area Network",
+                        "World Access Network",
+                        "Wireless Area Node"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "PDF चे पूर्ण नाव काय आहे? / What is the full form of PDF?",
+                "opts": [
+                        "Portable Document Format",
+                        "Personal Data File",
+                        "Printed Document File",
+                        "Public Data Format"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "URL चे पूर्ण नाव काय आहे? / What is the full form of URL?",
+                "opts": [
+                        "Uniform Resource Locator",
+                        "Universal Radio Link",
+                        "Uniform Record Link",
+                        "United Resource Locator"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "HTTP चे पूर्ण नाव काय आहे? / What is the full form of HTTP?",
+                "opts": [
+                        "Hyper Text Transfer Protocol",
+                        "High Text Transmission Process",
+                        "Hyperlink Text Tool Protocol",
+                        "Home Text Transfer Path"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "इंटरनेटवरून फाईल आपल्या संगणकात घेण्याच्या क्रियेला काय म्हणतात? / What is receiving a file from the Internet to your computer called?",
+                "opts": [
+                        "Uploading",
+                        "Downloading",
+                        "Browsing",
+                        "Surfing"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "आपल्या संगणकातील फाईल इंटरनेटवर पाठवण्याच्या क्रियेला काय म्हणतात? / What is sending a file from your computer to the Internet called?",
+                "opts": [
+                        "Downloading",
+                        "Uploading",
+                        "Installing",
+                        "Saving"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "खालीलपैकी कोणते वेब ब्राउझर आहे? / Which of the following is a Web Browser?",
+                "opts": [
+                        "MS Word",
+                        "Google Chrome",
+                        "Windows 11",
+                        "MS Excel"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "अवांछित किंवा जाहिरातींच्या ईमेलना काय म्हणतात? / What are unwanted or advertisement emails called?",
+                "opts": [
+                        "Inbox",
+                        "Spam (Junk Mail)",
+                        "Drafts",
+                        "Sent"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "ईमेलमध्ये CC चे पूर्ण नाव काय आहे? / What is the full form of CC in Email?",
+                "opts": [
+                        "Carbon Copy",
+                        "Computer Copy",
+                        "Clear Copy",
+                        "Common Copy"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "ईमेलमध्ये BCC चे पूर्ण नाव काय आहे? / What is the full form of BCC in Email?",
+                "opts": [
+                        "Blind Carbon Copy",
+                        "Blank Computer Copy",
+                        "Big Carbon Copy",
+                        "Back Carbon Copy"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "SSD चे पूर्ण नाव काय आहे? / What is the full form of SSD?",
+                "opts": [
+                        "Solid State Drive",
+                        "System Storage Disk",
+                        "Super Speed Drive",
+                        "Secure State Disk"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "HDD आणि SSD पैकी कोणते स्टोरेज डिव्हाईस जास्त वेगवान आहे? / Which storage device is faster between HDD and SSD?",
+                "opts": [
+                        "HDD",
+                        "SSD",
+                        "Floppy Disk",
+                        "CD"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "HDMI चे पूर्ण नाव काय आहे? / What is the full form of HDMI?",
+                "opts": [
+                        "High-Definition Multimedia Interface",
+                        "High Data Media Input",
+                        "Home Digital Monitor Interface",
+                        "High Display Memory Info"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "विंडोजमध्ये Task Manager उघडण्याची शॉर्टकट की कोणती? / Which shortcut key opens Task Manager in Windows?",
+                "opts": [
+                        "Ctrl + Shift + Esc",
+                        "Ctrl + Alt + Tab",
+                        "Alt + F4",
+                        "Win + R"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Mail Merge चा उपयोग कशासाठी होतो? / What is Mail Merge used for in MS Word?",
+                "opts": [
+                        "एकच पत्र अनेकांना वेगवेगळ्या नावाने पाठवणे (Send one letter to many)",
+                        "चित्र काढणे (Draw)",
+                        "बेरीज करणे (Add)",
+                        "प्रिंट काढणे (Print)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये शब्दांची संख्या कोठे दिसते? / Where is the Word Count displayed in MS Word?",
+                "opts": [
+                        "Title Bar",
+                        "Status Bar",
+                        "Formula Bar",
+                        "Taskbar"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये व्याकरण चूक कोणत्या रंगाच्या रेषेने दाखवली जाते? / Which color wavy line indicates a grammar error in MS Word?",
+                "opts": [
+                        "लाल (Red)",
+                        "निळ्या / हिरव्या (Blue / Green)",
+                        "पिवळ्या (Yellow)",
+                        "काळ्या (Black)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये निवडलेल्या मजकुराचा Font Size १ पॉईंटने वाढवण्याची की कोणती? / Which key increases Font Size by 1 point in MS Word?",
+                "opts": [
+                        "Ctrl + ]",
+                        "Ctrl + [",
+                        "Ctrl + B",
+                        "Ctrl + D"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये निवडलेल्या मजकुराचा Font Size १ पॉईंटने कमी करण्याची की कोणती? / Which key decreases Font Size by 1 point in MS Word?",
+                "opts": [
+                        "Ctrl + ]",
+                        "Ctrl + [",
+                        "Ctrl + I",
+                        "Ctrl + U"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Drop Cap म्हणजे काय? / What is Drop Cap in MS Word?",
+                "opts": [
+                        "पॅरेग्राफचे पहिले अक्षर मोठे करणे (Large first letter of paragraph)",
+                        "अक्षर लहान करणे (Small letter)",
+                        "रंग बदलणे (Color)",
+                        "अंडरलाईन करणे (Underline)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये मजकूर Small ते Capital किंवा Capital ते Small करण्यासाठी काय वापरतात? / What changes text case in MS Word?",
+                "opts": [
+                        "Change Case (Shift + F3)",
+                        "Font Color",
+                        "Styles",
+                        "Alignment"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Endnote कोठे जोडले जाते? / Where is an Endnote placed in MS Word?",
+                "opts": [
+                        "पानाच्या शेवटी (End of page)",
+                        "डॉक्युमेंटच्या शेवटी (End of document)",
+                        "वरच्या कोपऱ्यात (Top corner)",
+                        "मध्यभागी (Center)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Footnote कोठे जोडले जाते? / Where is a Footnote placed in MS Word?",
+                "opts": [
+                        "त्या पानाच्या तळाशी (Bottom of that page)",
+                        "डॉक्युमेंटच्या सुरुवातीला (Start of document)",
+                        "Header मध्ये (In Header)",
+                        "Cover Page वर"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये जास्तीत जास्त Zoom टक्केवारी किती असते? / What is the maximum Zoom percentage in MS Word?",
+                "opts": [
+                        "100%",
+                        "200%",
+                        "400%",
+                        "500%"
+                ],
+                "ans": 3
+        },
+        {
+                "q": "MS Excel मध्ये जास्तीत जास्त Zoom टक्केवारी किती असते? / What is the maximum Zoom percentage in MS Excel?",
+                "opts": [
+                        "200%",
+                        "400%",
+                        "500%",
+                        "100%"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =LEN(\"SCHOOL\") चे उत्तर काय येईल? / What is the output of =LEN(\"SCHOOL\") in MS Excel?",
+                "opts": [
+                        "5",
+                        "6",
+                        "7",
+                        "8"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =UPPER(\"excel\") चे उत्तर काय येईल? / What is the output of =UPPER(\"excel\") in MS Excel?",
+                "opts": [
+                        "excel",
+                        "Excel",
+                        "EXCEL",
+                        "exceL"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये =LOWER(\"INDIA\") चे उत्तर काय येईल? / What is the output of =LOWER(\"INDIA\") in MS Excel?",
+                "opts": [
+                        "INDIA",
+                        "india",
+                        "India",
+                        "inDia"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =PROPER(\"maharashtra state\") चे उत्तर काय येईल? / What is the output of =PROPER(\"maharashtra state\")?",
+                "opts": [
+                        "MAHARASHTRA STATE",
+                        "maharashtra state",
+                        "Maharashtra State",
+                        "Maharashtra state"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये संपूर्ण Column निवडण्याची शॉर्टकट की कोणती? / Which shortcut key selects the entire Column in MS Excel?",
+                "opts": [
+                        "Ctrl + Spacebar",
+                        "Shift + Spacebar",
+                        "Ctrl + A",
+                        "Alt + Spacebar"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये संपूर्ण Row निवडण्याची शॉर्टकट की कोणती? / Which shortcut key selects the entire Row in MS Excel?",
+                "opts": [
+                        "Ctrl + Spacebar",
+                        "Shift + Spacebar",
+                        "Ctrl + R",
+                        "Shift + R"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Conditional Formatting चा उपयोग काय? / What is the use of Conditional Formatting in MS Excel?",
+                "opts": [
+                        "अटींनुसार सेल्सचा रंग बदलणे (Format cells by condition)",
+                        "चार्ट काढणे (Chart)",
+                        "बेरीज करणे (Sum)",
+                        "फाईल सेव्ह करणे (Save)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये वरच्या सेलमधील माहिती खालच्या सेलमध्ये कॉपी करण्याची की कोणती? / Which key copies content from the cell above?",
+                "opts": [
+                        "Ctrl + D",
+                        "Ctrl + R",
+                        "Ctrl + C",
+                        "Ctrl + Z"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये डाव्या सेलमधील माहिती उजव्या सेलमध्ये कॉपी करण्याची की कोणती? / Which key copies content from the cell to the left?",
+                "opts": [
+                        "Ctrl + D",
+                        "Ctrl + R",
+                        "Ctrl + L",
+                        "Ctrl + E"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Format Cells डायलॉग बॉक्स उघडण्याची शॉर्टकट की कोणती? / Which shortcut key opens the Format Cells dialog box?",
+                "opts": [
+                        "Ctrl + 1",
+                        "Ctrl + 2",
+                        "Ctrl + 3",
+                        "Ctrl + 4"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये एका क्लिकवर नवीन शीटवर चार्ट तयार करण्याची की कोणती? / Which key creates a chart on a new sheet in one click?",
+                "opts": [
+                        "F11",
+                        "F5",
+                        "F2",
+                        "F12"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये =10+5*2 या फॉर्म्युलाचे अचूक उत्तर काय येईल? / What is the correct output of =10+5*2 in MS Excel?",
+                "opts": [
+                        "30",
+                        "20",
+                        "25",
+                        "17"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =ROUND(12.67, 0) चे उत्तर काय येईल? / What is the output of =ROUND(12.67, 0) in MS Excel?",
+                "opts": [
+                        "12",
+                        "13",
+                        "12.6",
+                        "12.7"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये मजकुरातील जास्तीचे स्पेसेस काढण्यासाठी कोणते फंक्शन वापरतात? / Which function removes extra spaces from text in Excel?",
+                "opts": [
+                        "=CLEAN()",
+                        "=TRIM()",
+                        "=CUT()",
+                        "=REMOVE()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Absolute Cell Reference साठी कोणते चिन्ह वापरतात? / Which symbol is used for Absolute Cell Reference in MS Excel?",
+                "opts": [
+                        "#",
+                        "$",
+                        "@",
+                        "&"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये सेलमध्ये ######## असे दिसल्यास अर्थ काय? / What does ######## in an Excel cell indicate?",
+                "opts": [
+                        "फॉर्म्युला चुकीचा आहे (Wrong formula)",
+                        "Column ची रुंदी कमी आहे (Column is too narrow)",
+                        "फाईल्स करप्ट झाल्या (File corrupt)",
+                        "व्हायरस (Virus)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये शून्याने भागल्यास कोणती Error येते? / Which error appears when dividing by zero in MS Excel?",
+                "opts": [
+                        "#NAME?",
+                        "#VALUE!",
+                        "#DIV/0!",
+                        "#REF!"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये चुकीचे फंक्शन नाव टाईप केल्यास कोणती Error येते? / Which error appears for a misspelled function name?",
+                "opts": [
+                        "#NAME?",
+                        "#DIV/0!",
+                        "#N/A",
+                        "#NUM!"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये रेफरन्स सेल डिलीट केल्यास कोणती Error येते? / Which error appears when a referenced cell is deleted?",
+                "opts": [
+                        "#VALUE!",
+                        "#REF!",
+                        "#NAME?",
+                        "#NULL!"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =IF(50>=35, \"PASS\", \"FAIL\") चे उत्तर काय येईल? / What is the output of =IF(50>=35, \"PASS\", \"FAIL\") in MS Excel?",
+                "opts": [
+                        "PASS",
+                        "FAIL",
+                        "TRUE",
+                        "50"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये =LEFT(\"COMPUTER\", 4) चे उत्तर काय येईल? / What is the output of =LEFT(\"COMPUTER\", 4) in MS Excel?",
+                "opts": [
+                        "COMP",
+                        "UTER",
+                        "COMPU",
+                        "MPUT"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये =RIGHT(\"COMPUTER\", 3) चे उत्तर काय येईल? / What is the output of =RIGHT(\"COMPUTER\", 3) in MS Excel?",
+                "opts": [
+                        "COM",
+                        "TER",
+                        "UTE",
+                        "PUT"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =MID(\"SAGROLI\", 2, 3) चे उत्तर काय येईल? / What is the output of =MID(\"SAGROLI\", 2, 3) in MS Excel?",
+                "opts": [
+                        "SAG",
+                        "AGR",
+                        "GRO",
+                        "OLI"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये दोन वेगवेगळ्या सेलमधील मजकूर जोडण्यासाठी कोणता ऑपरेटर वापरतात? / Which operator joins text from two different cells in MS Excel?",
+                "opts": [
+                        "+",
+                        "&",
+                        "*",
+                        "#"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये VLOOKUP फंक्शनमधील 'V' चा अर्थ काय आहे? / What does 'V' stand for in the VLOOKUP function?",
+                "opts": [
+                        "Value",
+                        "Vertical",
+                        "Visual",
+                        "Variable"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये अटीनुसार बेरीज करण्यासाठी कोणते फंक्शन वापरतात? / Which function sums values based on a condition in MS Excel?",
+                "opts": [
+                        "=SUMIF()",
+                        "=COUNTIF()",
+                        "=IFSUM()",
+                        "=ADDSUM()"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये अटीनुसार सेल्स मोजण्यासाठी कोणते फंक्शन वापरतात? / Which function counts cells based on a condition in MS Excel?",
+                "opts": [
+                        "=SUMIF()",
+                        "=COUNTIF()",
+                        "=IFCOUNT()",
+                        "=COUNTA()"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel (2007 ते 365) मध्ये एका शीटमध्ये एकूण किती Rows असतात? / How many total Rows are in a sheet in MS Excel (2007-365)?",
+                "opts": [
+                        "65,536",
+                        "10,48,576",
+                        "16,384",
+                        "1,00,000"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel (2007 ते 365) मध्ये एका शीटमध्ये एकूण किती Columns असतात? / How many total Columns are in a sheet in MS Excel (2007-365)?",
+                "opts": [
+                        "256",
+                        "16,384 (Up to XFD)",
+                        "10,240",
+                        "1,048"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये शेवटच्या Column चे नाव काय असते? / What is the label of the last Column in MS Excel?",
+                "opts": [
+                        "IV",
+                        "XFD",
+                        "ZZZ",
+                        "ABC"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये PivotTable चा मुख्य उपयोग काय आहे? / What is the main use of a PivotTable in MS Excel?",
+                "opts": [
+                        "मोठ्या डेटाचा सारांश व विश्लेषण करणे (Summarize & analyze large data)",
+                        "फक्त रंग बदलणे (Change color only)",
+                        "फाईल पासवर्डने लॉक करणे (Lock file)",
+                        "प्रिंट काढणे (Print)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये Data Validation चा उपयोग कशासाठी होतो? / What is Data Validation used for in MS Excel?",
+                "opts": [
+                        "सेलमध्ये फक्त योग्य प्रकारचाच डेटा टाकता येण्यासाठी (Restrict invalid data entry)",
+                        "चार्ट काढण्यासाठी (Chart)",
+                        "फॉर्म्युला लपवण्यासाठी (Hide formula)",
+                        "फाईल डिलीट करण्यासाठी (Delete file)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये =POWER(2, 5) चे उत्तर काय येईल? / What is the output of =POWER(2, 5) in MS Excel?",
+                "opts": [
+                        "10",
+                        "25",
+                        "32",
+                        "64"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये =MOD(17, 5) चे उत्तर काय येईल? (बाकी) / What is the output of =MOD(17, 5)? (Remainder)",
+                "opts": [
+                        "3",
+                        "2",
+                        "5",
+                        "1"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =SQRT(81) चे उत्तर काय येईल? / What is the output of =SQRT(81) in MS Excel?",
+                "opts": [
+                        "7",
+                        "8",
+                        "9",
+                        "10"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Excel मध्ये फॉर्म्युला एडिट करताना F4 की दाबल्यास काय होते? / What happens when F4 is pressed while editing a formula in Excel?",
+                "opts": [
+                        "Relative ते Absolute Reference ($) मध्ये बदलते (Toggles $ reference)",
+                        "फाईल बंद होते (Closes file)",
+                        "नवीन शीट येते (New sheet)",
+                        "चार्ट बनतो (Creates chart)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये =CONCAT(\"श्री \", \"शिवाजी\") चे उत्तर काय येईल? / What is the output of =CONCAT(\"श्री \", \"शिवाजी\")?",
+                "opts": [
+                        "श्री शिवाजी",
+                        "श्री+शिवाजी",
+                        "Error",
+                        "श्री"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये एकच कृती वारंवार करण्यासाठी कोणती सुविधा वापरतात? / Which feature automates repeated tasks in MS Excel?",
+                "opts": [
+                        "Macro",
+                        "Filter",
+                        "Freeze",
+                        "Sort"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये नवीन Worksheet घालण्याची शॉर्टकट की कोणती? / Which shortcut key inserts a new Worksheet in MS Excel?",
+                "opts": [
+                        "Shift + F11",
+                        "Ctrl + F11",
+                        "Alt + F11",
+                        "F11"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये पुढच्या Worksheet वर जाण्याची शॉर्टकट की कोणती? / Which shortcut key moves to the next Worksheet in Excel?",
+                "opts": [
+                        "Ctrl + Page Down",
+                        "Ctrl + Page Up",
+                        "Shift + Down",
+                        "Alt + Down"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये फक्त Value पेस्ट करण्यासाठी काय वापरतात? / What is used to paste only the calculated Values in MS Excel?",
+                "opts": [
+                        "Paste Special > Values",
+                        "Paste Link",
+                        "Format Painter",
+                        "AutoFill"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये AutoFill म्हणजे काय? / What is AutoFill in MS Excel?",
+                "opts": [
+                        "फिल हँडल ओढून क्रमवार संख्या/महिन्यांची नावे भरणे (Drag fill handle for series)",
+                        "आपोआप प्रिंट काढणे (Auto print)",
+                        "रंग भरणे (Fill color)",
+                        "डिलीट करणे (Delete)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये Row ची माहिती Column मध्ये आणि Column ची Row मध्ये बदलण्याला काय म्हणतात? / Converting Rows to Columns and vice versa is called?",
+                "opts": [
+                        "Transpose",
+                        "Rotate",
+                        "Flip",
+                        "Merge"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये डुप्लिकेट (Duplicate) नोंदी काढण्याचा पर्याय कोणत्या टॅबमध्ये असतो? / In which tab is the Remove Duplicates option found?",
+                "opts": [
+                        "Data Tab",
+                        "Home Tab",
+                        "Insert Tab",
+                        "View Tab"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Gutter Margin कशासाठी सोडले जाते? / Why is a Gutter Margin used in MS Word?",
+                "opts": [
+                        "बाईंडिंगसाठी (For Binding)",
+                        "हेडरसाठी (For Header)",
+                        "फूटरसाठी (For Footer)",
+                        "चित्रासाठी (For Picture)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये डॉक्युमेंटमध्ये केलेल्या बदलांचा मागोवा घेण्यासाठी काय वापरतात? / Which feature tracks edits made in an MS Word document?",
+                "opts": [
+                        "Track Changes",
+                        "Mail Merge",
+                        "Macros",
+                        "Styles"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Macro रेकॉर्ड व पाहण्याचा पर्याय कोणत्या टॅबमध्ये असतो? / In which tab is the Macro option found in MS Word?",
+                "opts": [
+                        "View Tab",
+                        "Insert Tab",
+                        "Design Tab",
+                        "Mailings Tab"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Template फाईलचे एक्सटेंशन काय असते? / What is the file extension of an MS Word Template?",
+                "opts": [
+                        ".docx",
+                        ".dotx",
+                        ".xlsx",
+                        ".pdf"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये मजकुरातील सर्व फॉरमॅटिंग काढण्याची शॉर्टकट की कोणती? / Which shortcut key clears all character formatting in MS Word?",
+                "opts": [
+                        "Ctrl + Spacebar",
+                        "Ctrl + Shift + C",
+                        "Alt + C",
+                        "Ctrl + Z"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Double Underline करण्याची शॉर्टकट की कोणती? / Which shortcut key applies Double Underline in MS Word?",
+                "opts": [
+                        "Ctrl + Shift + D",
+                        "Ctrl + U",
+                        "Ctrl + Alt + U",
+                        "Shift + U"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये फक्त शब्दांखाली (स्पेस सोडून) Underline करण्याची शॉर्टकट की कोणती? / Which shortcut underlines words only (excluding spaces)?",
+                "opts": [
+                        "Ctrl + Shift + W",
+                        "Ctrl + U",
+                        "Ctrl + D",
+                        "Alt + W"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Hanging Indent देण्याची शॉर्टकट की कोणती? / Which shortcut key applies a Hanging Indent in MS Word?",
+                "opts": [
+                        "Ctrl + T",
+                        "Ctrl + M",
+                        "Ctrl + I",
+                        "Ctrl + J"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Table of Contents (अनुक्रमणिका) कोणत्या टॅबमधून तयार करतात? / From which tab is a Table of Contents created in MS Word?",
+                "opts": [
+                        "References Tab",
+                        "Insert Tab",
+                        "Layout Tab",
+                        "Review Tab"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Section Break का वापरतात? / Why is a Section Break used in MS Word?",
+                "opts": [
+                        "एकाच फाईलमध्ये वेगवेगळे पेज लेआउट / हेडर ठेवण्यासाठी (Different layouts/headers in one file)",
+                        "फक्त नवीन पान घेण्यासाठी (New page only)",
+                        "फाईल सेव्ह करण्यासाठी (Save file)",
+                        "रंग देण्यासाठी (Color)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Bookmark चा उपयोग काय आहे? / What is the use of a Bookmark in MS Word?",
+                "opts": [
+                        "विशिष्ट जागी पटकन जाण्यासाठी खूण ठेवणे (Mark a spot for quick jump)",
+                        "पान डिलीट करणे (Delete page)",
+                        "चित्र क्रॉप करणे (Crop image)",
+                        "फाईल प्रिंट करणे (Print file)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Go To डायलॉग बॉक्स उघडण्याची शॉर्टकट की कोणती? / Which shortcut key opens the Go To dialog box in MS Word?",
+                "opts": [
+                        "Ctrl + G (किंवा F5)",
+                        "Ctrl + D",
+                        "Ctrl + B",
+                        "Ctrl + M"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये १.५ (1.5) लाईन स्पेसिंग देण्याची शॉर्टकट की कोणती? / Which shortcut sets 1.5 line spacing in MS Word?",
+                "opts": [
+                        "Ctrl + 1",
+                        "Ctrl + 2",
+                        "Ctrl + 5",
+                        "Ctrl + 0"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "MS Word मध्ये Double Line Spacing देण्याची शॉर्टकट की कोणती? / Which shortcut sets double line spacing in MS Word?",
+                "opts": [
+                        "Ctrl + 1",
+                        "Ctrl + 2",
+                        "Ctrl + 5",
+                        "Ctrl + 4"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Single Line Spacing देण्याची शॉर्टकट की कोणती? / Which shortcut sets single line spacing in MS Word?",
+                "opts": [
+                        "Ctrl + 1",
+                        "Ctrl + 2",
+                        "Ctrl + 5",
+                        "Ctrl + 3"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Ribbon लपवण्याची किंवा दाखवण्याची शॉर्टकट की कोणती? / Which shortcut hides or shows the Ribbon in MS Word?",
+                "opts": [
+                        "Ctrl + F1",
+                        "Ctrl + F2",
+                        "Alt + F1",
+                        "Shift + F1"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये फक्त F8 की तीनदा दाबल्यास काय निवडले जाते? / What is selected when pressing F8 three times in MS Word?",
+                "opts": [
+                        "एक शब्द (Word)",
+                        "एक वाक्य (Sentence)",
+                        "पूर्ण पॅरेग्राफ (Paragraph)",
+                        "संपूर्ण डॉक्युमेंट (Document)"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये निवडलेल्या मजकूराला All Caps करण्याची शॉर्टकट की कोणती? / Which shortcut converts selected text to All Caps in MS Word?",
+                "opts": [
+                        "Ctrl + Shift + A",
+                        "Ctrl + Shift + C",
+                        "Ctrl + Alt + A",
+                        "Shift + F3"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Mail Merge करताना वापरल्या जाणाऱ्या पत्त्यांच्या यादीला काय म्हणतात? / What is the address list used in Mail Merge called?",
+                "opts": [
+                        "Main Document",
+                        "Data Source",
+                        "Merged Document",
+                        "Template"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये Protect Document (Restrict Editing) हा पर्याय कशासाठी वापरतात? / What is Restrict Editing used for in MS Word?",
+                "opts": [
+                        "इतरांना मजकूर बदलण्यापासून थांबवण्यासाठी (Prevent unauthorized editing)",
+                        "प्रिंट काढण्यासाठी (Print)",
+                        "रंग बदलण्यासाठी (Color)",
+                        "चित्र जोडण्यासाठी (Insert image)"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "BIOS चे पूर्ण नाव काय आहे? / What is the full form of BIOS?",
+                "opts": [
+                        "Basic Input Output System",
+                        "Binary Input Output Software",
+                        "Basic Internal OS",
+                        "Base Input Output Service"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "IP Address मधील 'IP' चे पूर्ण नाव काय आहे? / What does 'IP' stand for in IP Address?",
+                "opts": [
+                        "Internet Protocol",
+                        "Internal Program",
+                        "Input Process",
+                        "Internet Path"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "१ टेराबाईट (1 TB) म्हणजे किती गिगाबाईट्स (GB)? / 1 Terabyte (1 TB) is equal to how many Gigabytes (GB)?",
+                "opts": [
+                        "1000 GB",
+                        "1024 GB",
+                        "512 GB",
+                        "2048 GB"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "४ बिट्सच्या गटाला काय म्हणतात? / What is a group of 4 bits called?",
+                "opts": [
+                        "Byte",
+                        "Nibble",
+                        "Word",
+                        "Kilobyte"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "डेसिमल संख्या 10 चे बायनरी रूपांतर काय होते? / What is the binary equivalent of decimal number 10?",
+                "opts": [
+                        "1000",
+                        "1010",
+                        "1100",
+                        "1001"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "बायनरी संख्या 111 चे डेसिमल मूल्य काय होते? / What is the decimal value of binary number 111?",
+                "opts": [
+                        "5",
+                        "6",
+                        "7",
+                        "8"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "ASCII चे पूर्ण नाव काय आहे? / What is the full form of ASCII?",
+                "opts": [
+                        "American Standard Code for Information Interchange",
+                        "Advanced System Code Info",
+                        "American Serial Code Input",
+                        "Auto Standard Computer Code"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "पहिल्या पिढीतील संगणकांमध्ये काय वापरले गेले होते? / What was used in 1st generation computers?",
+                "opts": [
+                        "Transistors",
+                        "Vacuum Tubes",
+                        "IC Chips",
+                        "Microprocessors"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "दुसऱ्या पिढीतील संगणकांमध्ये काय वापरले गेले होते? / What was used in 2nd generation computers?",
+                "opts": [
+                        "Vacuum Tubes",
+                        "Transistors",
+                        "IC Chips",
+                        "VLSI"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "तिसऱ्या पिढीतील संगणकांमध्ये काय वापरले गेले होते? / What was used in 3rd generation computers?",
+                "opts": [
+                        "Integrated Circuits (IC)",
+                        "Vacuum Tubes",
+                        "Transistors",
+                        "AI"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "चौथ्या पिढीतील संगणकांमध्ये कशाचा वापर सुरू झाला? / What was introduced in 4th generation computers?",
+                "opts": [
+                        "Microprocessors (VLSI)",
+                        "Vacuum Tubes",
+                        "Punch Cards",
+                        "Transistors"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "SQL चे पूर्ण नाव काय आहे? / What is the full form of SQL?",
+                "opts": [
+                        "Structured Query Language",
+                        "Simple Question Logic",
+                        "System Query Link",
+                        "Sequential Query List"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "DNS चे पूर्ण नाव काय आहे? / What is the full form of DNS?",
+                "opts": [
+                        "Domain Name System",
+                        "Data Network Service",
+                        "Digital Name Server",
+                        "Direct Node System"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "FTP चे पूर्ण नाव काय आहे? / What is the full form of FTP?",
+                "opts": [
+                        "File Transfer Protocol",
+                        "Fast Text Process",
+                        "File Type Program",
+                        "Folder Transfer Path"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "TCP/IP मधील TCP चे पूर्ण नाव काय आहे? / What does TCP stand for in TCP/IP?",
+                "opts": [
+                        "Transmission Control Protocol",
+                        "Total Computer Process",
+                        "Transfer Code Program",
+                        "Text Control Path"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "Cache Memory ही मुख्यतः कशाच्या दरम्यान असते? / Where is Cache Memory located?",
+                "opts": [
+                        "CPU आणि RAM (Between CPU & RAM)",
+                        "Hard Disk आणि Monitor",
+                        "Keyboard आणि CPU",
+                        "Printer आणि RAM"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "संगणकाला अनधिकृत प्रवेशापासून वाचवणाऱ्या सुरक्षा प्रणालीला काय म्हणतात? / What protects a network from unauthorized access?",
+                "opts": [
+                        "Firewall",
+                        "Compiler",
+                        "Router",
+                        "Modem"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "खोटी ईमेल किंवा वेबसाईटद्वारे पासवर्ड चोरण्याच्या सायबर गुन्ह्याला काय म्हणतात? / Stealing passwords via fake emails/sites is called?",
+                "opts": [
+                        "Phishing",
+                        "Debugging",
+                        "Booting",
+                        "Formatting"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "हाय-लेव्हल लँग्वेजचे मशिन लँग्वेजमध्ये एकाच वेळी रूपांतर कोण करते? / What translates a high-level program all at once?",
+                "opts": [
+                        "Compiler",
+                        "Interpreter",
+                        "Assembler",
+                        "Browser"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "कोड ओळीनुसार (Line-by-Line) भाषांतर करून कार्यान्वित कोण करते? / What translates and executes code line by line?",
+                "opts": [
+                        "Compiler",
+                        "Interpreter",
+                        "Linker",
+                        "Loader"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =AND(5>2, 3>10) चे उत्तर काय येईल? / What is the output of =AND(5>2, 3>10) in MS Excel?",
+                "opts": [
+                        "TRUE",
+                        "FALSE",
+                        "ERROR",
+                        "10"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =OR(5>2, 3>10) चे उत्तर काय येईल? / What is the output of =OR(5>2, 3>10) in MS Excel?",
+                "opts": [
+                        "TRUE",
+                        "FALSE",
+                        "ERROR",
+                        "5"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये =NOT(TRUE) चे उत्तर काय येईल? / What is the output of =NOT(TRUE) in MS Excel?",
+                "opts": [
+                        "TRUE",
+                        "FALSE",
+                        "0",
+                        "1"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =INT(9.99) चे उत्तर काय येईल? / What is the output of =INT(9.99) in MS Excel?",
+                "opts": [
+                        "10",
+                        "9",
+                        "9.9",
+                        "0"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =ABS(-25) चे उत्तर काय येईल? / What is the output of =ABS(-25) in MS Excel?",
+                "opts": [
+                        "-25",
+                        "25",
+                        "0",
+                        "Error"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Mixed Reference चे योग्य उदाहरण कोणते? / Which is a valid example of a Mixed Reference in Excel?",
+                "opts": [
+                        "$A$1",
+                        "$A1",
+                        "A1",
+                        "1A"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =MAX(12, 45, 7, 89, 23) चे उत्तर काय? / What is the output of =MAX(12, 45, 7, 89, 23)?",
+                "opts": [
+                        "45",
+                        "89",
+                        "7",
+                        "23"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =MIN(12, 45, 7, 89, 23) चे उत्तर काय? / What is the output of =MIN(12, 45, 7, 89, 23)?",
+                "opts": [
+                        "12",
+                        "7",
+                        "23",
+                        "89"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये =AVERAGE(10, 20, 30, 40) चे उत्तर काय येईल? / What is the output of =AVERAGE(10, 20, 30, 40)?",
+                "opts": [
+                        "20",
+                        "25",
+                        "30",
+                        "100"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये टक्केवारी स्वरूपात (Percentage Format) बदलण्याची शॉर्टकट की कोणती? / Which shortcut applies Percentage Format in Excel?",
+                "opts": [
+                        "Ctrl + Shift + %",
+                        "Ctrl + %",
+                        "Alt + %",
+                        "Shift + P"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये शीटवरील सर्व फॉर्म्युले दाखवण्याची शॉर्टकट की कोणती? / Which shortcut shows all formulas in an Excel worksheet?",
+                "opts": [
+                        "Ctrl + ~ (Tilde)",
+                        "Ctrl + F",
+                        "Ctrl + Shift + F",
+                        "Alt + ="
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये AutoSum (Σ) घालण्याची शॉर्टकट की कोणती? / Which shortcut inserts AutoSum (Σ) in MS Excel?",
+                "opts": [
+                        "Alt + =",
+                        "Ctrl + =",
+                        "Shift + =",
+                        "Alt + S"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये Comment/Note घालण्याची शॉर्टकट की कोणती? / Which shortcut inserts a Comment/Note in MS Excel?",
+                "opts": [
+                        "Shift + F2",
+                        "Ctrl + F2",
+                        "Alt + F2",
+                        "F2"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये Row लपवण्याची शॉर्टकट की (Hide Row) कोणती? / Which shortcut hides the selected Row in MS Excel?",
+                "opts": [
+                        "Ctrl + 9",
+                        "Ctrl + 0",
+                        "Ctrl + 1",
+                        "Ctrl + 5"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Excel मध्ये Column लपवण्याची शॉर्टकट की (Hide Column) कोणती? / Which shortcut hides the selected Column in MS Excel?",
+                "opts": [
+                        "Ctrl + 9",
+                        "Ctrl + 0",
+                        "Ctrl + 8",
+                        "Ctrl + 4"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Excel मध्ये Strikethrough करण्याची शॉर्टकट की कोणती? / Which shortcut applies Strikethrough in MS Excel?",
+                "opts": [
+                        "Ctrl + 5",
+                        "Ctrl + 2",
+                        "Ctrl + 3",
+                        "Ctrl + 4"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये चालू ओळीचा शेवट निवडण्यासाठी कोणती की वापरतात? / Which shortcut selects to the end of the current line in MS Word?",
+                "opts": [
+                        "Shift + End",
+                        "Shift + Home",
+                        "Ctrl + End",
+                        "Alt + End"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये डॉक्युमेंटच्या थेट शेवटी जाण्यासाठी कोणती की वापरतात? / Which shortcut jumps to the end of the document in MS Word?",
+                "opts": [
+                        "Ctrl + End",
+                        "Ctrl + Home",
+                        "End",
+                        "Shift + End"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये डॉक्युमेंटच्या थेट सुरुवातीला जाण्यासाठी कोणती की वापरतात? / Which shortcut jumps to the beginning of the document in MS Word?",
+                "opts": [
+                        "Home",
+                        "Ctrl + Home",
+                        "Shift + Home",
+                        "Alt + Home"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये संपूर्ण शब्द डावीकडे डिलीट करण्यासाठी कोणती की वापरतात? / Which shortcut deletes the entire word to the left?",
+                "opts": [
+                        "Ctrl + Backspace",
+                        "Backspace",
+                        "Shift + Backspace",
+                        "Alt + Backspace"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये संपूर्ण शब्द उजवीकडे डिलीट करण्यासाठी कोणती की वापरतात? / Which shortcut deletes the entire word to the right?",
+                "opts": [
+                        "Delete",
+                        "Ctrl + Delete",
+                        "Shift + Delete",
+                        "Alt + Delete"
+                ],
+                "ans": 1
+        },
+        {
+                "q": "MS Word मध्ये कॉपीराईट चिन्ह (©) टाईप करण्याची शॉर्टकट की कोणती? / Which shortcut inserts the Copyright symbol (©) in MS Word?",
+                "opts": [
+                        "Alt + Ctrl + C",
+                        "Ctrl + C",
+                        "Shift + C",
+                        "Alt + C"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये ट्रेडमार्क चिन्ह (TM) टाईप करण्याची शॉर्टकट की कोणती? / Which shortcut inserts the Trademark symbol (TM) in MS Word?",
+                "opts": [
+                        "Alt + Ctrl + T",
+                        "Ctrl + T",
+                        "Shift + T",
+                        "Alt + T"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Registered चिन्ह (®) टाईप करण्याची शॉर्टकट की कोणती? / Which shortcut inserts the Registered symbol (®) in MS Word?",
+                "opts": [
+                        "Alt + Ctrl + R",
+                        "Ctrl + R",
+                        "Shift + R",
+                        "Alt + R"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Equation Editor उघडण्याची शॉर्टकट की कोणती? / Which shortcut opens the Equation Editor in MS Word?",
+                "opts": [
+                        "Alt + =",
+                        "Ctrl + =",
+                        "Shift + =",
+                        "Alt + E"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MS Word मध्ये Split Window करण्याचा पर्याय कोणत्या टॅबमध्ये असतो? / In which tab is the Split Window option found in MS Word?",
+                "opts": [
+                        "View Tab",
+                        "Layout Tab",
+                        "Home Tab",
+                        "Design Tab"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "MAC Address चे पूर्ण नाव काय आहे? / What is the full form of MAC Address?",
+                "opts": [
+                        "Media Access Control",
+                        "Machine Auto Code",
+                        "Main Address Control",
+                        "Memory Access Chip"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "OSI मॉडेलमध्ये एकूण किती Layers असतात? / How many Layers are in the OSI model?",
+                "opts": [
+                        "5",
+                        "6",
+                        "7",
+                        "8"
+                ],
+                "ans": 2
+        },
+        {
+                "q": "भारताचा पहिला सुपर कॉम्प्युटर कोणता? / Which is India's first Super Computer?",
+                "opts": [
+                        "PARAM 8000",
+                        "ENIAC",
+                        "IBM-360",
+                        "ANUPAM"
+                ],
+                "ans": 0
+        },
+        {
+                "q": "AI चे पूर्ण नाव काय आहे? / What is the full form of AI?",
+                "opts": [
+                        "Artificial Intelligence",
+                        "Automatic Information",
+                        "Advanced Internet",
+                        "Auto Interface"
+                ],
+                "ans": 0
+        }
+];
+
+    let selectedQuestions = [];
+    let timerInterval;
+    let timeRemaining = 60 * 60; // 1 तास = 3600 सेकंद
+    let examSubmitted = false;
+
+    function getStudentKey(name, rollNo, sClass, division) {
+        return `scsjbs_exam_${sClass}_${division}_roll_${rollNo}_${name.toLowerCase().replace(/\s+/g, '_')}`;
+    }
+
+    // परीक्षा अपूर्ण राहिल्यास प्रगती सेव्ह करण्यासाठी
+    function getProgressKey(name, rollNo, sClass, division) {
+        return `scsjbs_prog_${sClass}_${division}_roll_${rollNo}_${name.toLowerCase().replace(/\s+/g, '_')}`;
+    }
+
+    function saveProgress() {
+        const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+        const sClass = document.getElementById("studentClass").value;
+        const division = "";
+        const rollNo = document.getElementById("studentRoll").value.trim();
+        if (!name || !sClass || !rollNo) return;
+
+        const answers = {};
+        selectedQuestions.forEach((_, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected) answers[index] = parseInt(selected.value);
+        });
+
+        const progressData = {
+            questions: selectedQuestions,
+            answers: answers,
+            timeRemaining: timeRemaining
+        };
+
+        localStorage.setItem(getProgressKey(name, rollNo, sClass, division), JSON.stringify(progressData));
+    }
+
+    async function startExam() {
+        const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+        const sClass = document.getElementById("studentClass").value;
+        const division = "";
+        const rollNo = document.getElementById("studentRoll").value.trim();
+
+        if (!name) { alert("कृपया विद्यार्थ्याचे पूर्ण नाव टाका!"); return; }
+        if (!sClass) { alert("कृपया वर्ग निवडा!"); return; }
+                if (!rollNo) { alert("कृपया हजेरी क्रमांक (Roll No.) टाका!"); return; }
+
+        const startBtn = document.querySelector("#start-screen .btn");
+        startBtn.disabled = true;
+        startBtn.innerText = "तपासत आहे, कृपया थांबा...";
+
+        let allowRetry = false;
+
+        try {
+            const checkUrl = `${GOOGLE_SHEET_URL}?name=${encodeURIComponent(name)}&studentClass=${encodeURIComponent(sClass)}&division=${encodeURIComponent(division)}&rollNo=${encodeURIComponent(rollNo)}`;
+            const response = await fetch(checkUrl);
+            const result = await response.json();
+
+            if (result.allowRetry) {
+                allowRetry = true;
+                // Admin ने ALLOW परवानगी दिल्यास जुनी लोकल नोंद साफ करणे
+                localStorage.removeItem(getStudentKey(name, rollNo, sClass, division));
+                localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
+            } else if (result.exists) {
+                alert(`${name} (${sClass}, हजेरी क्र. ${rollNo}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे! कोणत्याही डिव्हाईसवरून पुन्हा परीक्षा देता येत नाही.`);
+                startBtn.disabled = false;
+                startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
+                return;
+            } else {
+                // Google Sheet मधून डेटा डिलीट केलेला असल्यास जुना लोकल डेटा साफ करून फ्रेश परीक्षा देणे
+                localStorage.removeItem(getStudentKey(name, rollNo, sClass, division));
+                localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
+            }
+        } catch (err) {
+            console.error("Check Error:", err);
+            const studentKey = getStudentKey(name, rollNo, sClass, division);
+            if (localStorage.getItem(studentKey) === "completed") {
+                alert(`${name} (${sClass}, हजेरी क्र. ${rollNo}), तुम्ही ही परीक्षा यापूर्वीच दिली आहे!`);
+                startBtn.disabled = false;
+                startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
+                return;
+            }
+        }
+
+        startBtn.disabled = false;
+        startBtn.innerText = "परीक्षा सुरू करा (Start Exam)";
+
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        document.getElementById("student-display").innerText = `${name} | ${sClass} | ह.क्र. ${rollNo}`;
+
+        // अपूर्ण राहिलेली परीक्षा परत सुरू (Auto-Save & Resume) करण्याची तपासणी
+        const progKey = getProgressKey(name, rollNo, sClass, division);
+        const savedProgress = !allowRetry ? localStorage.getItem(progKey) : null;
+        let restoredAnswers = {};
+
+        if (savedProgress) {
+            const data = JSON.parse(savedProgress);
+            selectedQuestions = data.questions;
+            restoredAnswers = data.answers || {};
+            timeRemaining = data.timeRemaining || (60 * 60);
+            alert(`${name}, तुमची अपूर्ण राहिलेली परीक्षा पुन्हा सुरू होत आहे. तुम्ही सोडवलेली उत्तरे जतन (Save) केलेली आहेत!`);
+        } else {
+            // ३०० पैकी कोणतेही ४० प्रश्न रँडमली (Randomly) निवडण्यासाठी Fisher-Yates पद्धत
+            const shuffled = [...allQuestions];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            selectedQuestions = shuffled.slice(0, 40).map(item => {
+                // प्रत्येक प्रश्नाचे चारही पर्याय (A, B, C, D) देखील रँडमली उलट-सुलट करणे
+                const optsWithFlag = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+                for (let k = optsWithFlag.length - 1; k > 0; k--) {
+                    const r = Math.floor(Math.random() * (k + 1));
+                    [optsWithFlag[k], optsWithFlag[r]] = [optsWithFlag[r], optsWithFlag[k]];
+                }
+                return {
+                    q: item.q,
+                    opts: optsWithFlag.map(o => o.text),
+                    ans: optsWithFlag.findIndex(o => o.isCorrect)
+                };
+            });
+            timeRemaining = 60 * 60;
+        }
+
+        const container = document.getElementById("questions-container");
+        container.innerHTML = "";
+        selectedQuestions.forEach((item, index) => {
+            let html = `<div class="question-card" id="q-card-${index}">
+                <div class="q-text">${index + 1}. ${item.q} <span class="mandatory-star">*</span></div>
+                <div class="options-grid">`;
+            item.opts.forEach((opt, i) => {
+                const isChecked = (restoredAnswers[index] === i) ? "checked" : "";
+                html += `<label class="option">
+                    <input type="radio" name="q${index}" value="${i}" ${isChecked} onchange="clearHighlight(${index})"> <span>${opt}</span>
+                </label>`;
+            });
+            html += `</div></div>`;
+            container.innerHTML += html;
+        });
+
+        saveProgress();
+        // परीक्षा सुरू होताच Google Sheet वर 'IN PROGRESS (अपूर्ण)' नोंद करणे
+        fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                name: name,
+                studentClass: sClass,
+                division: division,
+                rollNo: rollNo,
+                total: 40,
+                score: "-",
+                percent: "-",
+                grade: "-",
+                status: "IN PROGRESS (अपूर्ण)"
+            })
+        }).catch(err => console.error("Start Log Error:", err));
+
+        updateProgressBar();
+        startTimer();
+    }
+
+    
+    function updateProgressBar() {
+        const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+        const total = selectedQuestions.length || 40;
+        const pct = Math.round((answered / total) * 100);
+        const fill = document.getElementById("progress-fill");
+        const text = document.getElementById("progress-text");
+        if (fill) fill.style.width = pct + "%";
+        if (text) text.innerText = `सोडवलेले प्रश्न: ${answered} / ${total} (${pct}%)`;
+    }
+
+    function clearHighlight(index) {
+        const card = document.getElementById(`q-card-${index}`);
+        if (card) card.classList.remove("unanswered");
+        saveProgress(); // प्रत्येक उत्तर निवडल्यावर ऑटो-सेव्ह
+        updateProgressBar();
+    }
+
+    function startTimer() {
+        const timerDisplay = document.getElementById("timer-display");
+        const timerBar = document.getElementById("timer-bar");
+
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.innerText = `वेळ शिल्लक: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            if (timeRemaining <= 600) {
+                timerBar.classList.add("timer-warning");
+            }
+
+            // दर १० सेकंदांनी वेळ सेव्ह करणे
+            if (timeRemaining % 10 === 0 && !examSubmitted) {
+                saveProgress();
+            }
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                if (!examSubmitted) {
+                    alert("तुमचा १ तासाचा वेळ संपला आहे! तुमची परीक्षा आपोआप सबमिट होत आहे.");
+                    submitExam(true);
+                }
+            }
+        }, 1000);
+    }
+
+    async function submitExam(isAutoSubmit = false) {
+        if (examSubmitted) return;
+
+        if (!isAutoSubmit) {
+            let firstUnansweredIndex = -1;
+            let unansweredCount = 0;
+
+            selectedQuestions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const card = document.getElementById(`q-card-${index}`);
+                if (!selected) {
+                    unansweredCount++;
+                    card.classList.add("unanswered");
+                    if (firstUnansweredIndex === -1) firstUnansweredIndex = index;
+                } else {
+                    card.classList.remove("unanswered");
+                }
+            });
+
+            if (unansweredCount > 0) {
+                alert(`सर्व प्रश्न सोडवणे अनिवार्य आहे! तुमचे अजून ${unansweredCount} प्रश्न सोडवायचे बाकी आहेत.`);
+                const firstCard = document.getElementById(`q-card-${firstUnansweredIndex}`);
+                firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+        }
+
+        examSubmitted = true;
+        clearInterval(timerInterval);
+
+        const submitBtn = document.querySelector("#quiz-screen .btn");
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerText = "निकाल सेव्ह होत आहे, कृपया थांबा...";
+        }
+
+        let score = 0;
+        let fullPaperText = "";
+        selectedQuestions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const chosenIdx = selected ? parseInt(selected.value) : -1;
+            const chosenText = chosenIdx >= 0 ? item.opts[chosenIdx] : "सोडवले नाही";
+            const correctText = item.opts[item.ans];
+            const isCorrect = chosenIdx === item.ans;
+            if (isCorrect) {
+                score++;
+            }
+            fullPaperText += `${index + 1}. ${item.q}\nविद्यार्थ्याचे उत्तर: ${chosenText} ${isCorrect ? "✅" : "❌ (बरोबर: " + correctText + ")"}\n\n`;
+        });
+
+        const total = selectedQuestions.length;
+        const wrong = total - score;
+        const percent = ((score / total) * 100).toFixed(2);
+        const passingMarks = Math.ceil(total * 0.35);
+
+        let grade = "D (सुधारणा आवश्यक)";
+        if (percent >= 85) grade = "A+ (अतिउत्कृष्ट)";
+        else if (percent >= 70) grade = "A (उत्कृष्ट)";
+        else if (percent >= 55) grade = "B (चांगले)";
+        else if (percent >= 35) grade = "C (समाधानकारक)";
+
+        const name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+        const sClass = document.getElementById("studentClass").value;
+        const division = "";
+        const rollNo = document.getElementById("studentRoll").value.trim();
+        const today = new Date().toLocaleDateString('mr-IN');
+
+        const resultStatus = (score >= passingMarks) ? "PASS (उत्तीर्ण)" : "FAIL (अनुत्तीर्ण)";
+        const payload = JSON.stringify({
+            name: name,
+            studentClass: sClass,
+            division: division,
+            rollNo: rollNo,
+            total: total,
+            score: score,
+            percent: percent,
+            grade: grade,
+            status: resultStatus,
+            fullPaper: fullPaperText
+        });
+
+        // गुणपत्रक दाखवण्यापूर्वी Google Sheet कडे डेटा पोहोचण्याची खात्री (await + retry)
+        try {
+            await fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                keepalive: true,
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: payload
+            });
+        } catch (err) {
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            try {
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    keepalive: true,
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: payload
+                });
+            } catch (retryErr) {
+                console.error("Sheet Retry Error:", retryErr);
+            }
+        }
+
+        localStorage.setItem(getStudentKey(name, rollNo, sClass, division), "completed");
+        localStorage.removeItem(getProgressKey(name, rollNo, sClass, division));
+
+        document.getElementById("main-header").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+
+        document.getElementById("ms-name").innerText = name;
+        document.getElementById("ms-class-div").innerText = `${sClass}`;
+        document.getElementById("ms-roll").innerText = rollNo;
+        document.getElementById("ms-date").innerText = today;
+        document.getElementById("ms-date-sign").innerText = today;
+        document.getElementById("ms-total").innerText = total;
+        document.getElementById("ms-score").innerText = `${score} / ${total}`;
+        document.getElementById("ms-percent").innerText = `${percent}%`;
+        document.getElementById("ms-grade").innerText = grade;
+
+        const statusEl = document.getElementById("ms-status");
+        if (score >= passingMarks) {
+            statusEl.className = "ms-status-box pass-box";
+            statusEl.innerText = "निकाल: उत्तीर्ण (PASS) — हार्दिक अभिनंदन!";
+        } else {
+            statusEl.className = "ms-status-box fail-box";
+            statusEl.innerText = "निकाल: अनुत्तीर्ण (FAIL) — पुन्हा सराव करून प्रयत्न करा!";
+        }
+    }
+</script>
+</body>
+</html>
